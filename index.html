@@ -701,25 +701,28 @@
 
     .picker-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
       gap: 7px;
+      align-items: stretch;
     }
 
     .pick-btn {
-      min-height: 48px;
-      padding: 6px 9px;
+      position: relative;
+      width: 100%;
+      min-height: 60px;
+      padding: 6px 8px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: #FFFFFF;
       color: var(--text);
-      font-weight: 700;
-      font-size: 0.85rem;
+      font-weight: 800;
+      font-size: 1.25rem;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      justify-content: center;
       cursor: pointer;
-      text-align: left;
+      text-align: center;
+      overflow: hidden;
       transition: all 0.13s ease;
     }
 
@@ -739,30 +742,53 @@
     }
 
     .pick-btn .pick-main {
+      flex: 1 1 auto;
+      width: 100%;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
     }
 
     .pick-btn span.name {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      line-height: 1.15;
+      display: block;
+      width: 100%;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      text-align: center;
+      white-space: normal;
+      word-break: normal;
+      overflow-wrap: break-word;
     }
 
+    .pick-btn span.name.single-word {
+      white-space: nowrap;
+      overflow-wrap: normal;
+    }
+
+    .pick-btn span.name.name-xl { font-size: 1.7rem; }
+    .pick-btn span.name.name-lg { font-size: 1.4rem; }
+    .pick-btn span.name.name-md { font-size: 1.18rem; }
+    .pick-btn span.name.name-sm { font-size: 1.02rem; }
+
     .pick-btn span.sub {
-      font-size: 0.67rem;
-      font-weight: 600;
+      font-size: 0.62rem;
+      font-weight: 700;
       color: var(--text-muted);
-      line-height: 1.1;
+      line-height: 1.05;
+      text-align: center;
+      letter-spacing: 0.01em;
     }
 
     .pick-btn.selected {
       background: var(--primary);
       border-color: var(--primary);
       color: #FFFFFF;
+      padding-right: 26px;
       box-shadow: 0 3px 10px rgba(0, 107, 94, 0.22);
     }
 
@@ -776,11 +802,14 @@
     }
 
     .pick-order {
-      width: 22px;
-      height: 22px;
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.24);
-      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.26);
+      font-size: 0.7rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -789,9 +818,7 @@
     }
 
     .pick-btn:not(.selected) .pick-order {
-      background: var(--surface-alt);
-      color: var(--text-muted);
-      font-weight: 700;
+      display: none;
     }
 
     .picker-label-actions {
@@ -829,6 +856,7 @@
       border-color: var(--amber-border);
       background: #FFFCF8;
       color: var(--text);
+      padding-right: 26px;
       box-shadow: none;
     }
 
@@ -837,6 +865,7 @@
     }
 
     .picker-grid.edit-mode .pick-btn .pick-order {
+      display: inline-flex;
       background: var(--amber-soft);
       color: var(--amber);
     }
@@ -1878,7 +1907,6 @@
               <span>Chọn người vào trận (chỉ check-in khi lưu)</span>
               <span class="picker-label-actions">
                 <button type="button" class="btn btn-outline btn-xs" id="clearSelectionBtn" style="display:none;">Bỏ chọn</button>
-                <button type="button" class="btn btn-outline btn-xs" id="openBulkAddBtn" title="Thêm nhanh nhiều khách">+ Nhiều</button>
                 <button type="button" class="btn btn-outline btn-xs btn-edit-mode" id="pickerEditModeBtn" aria-pressed="false">Sửa DS</button>
               </span>
             </div>
@@ -1911,17 +1939,18 @@
             <div id="unifiedPickerContainer"></div>
           </div>
 
-          <!-- Inline Quick Add New Player right inside Match Creator -->
+          <!-- Unified Quick Add (1 or many players) right inside Match Creator -->
           <form class="inline-add-box" id="quickAddForm">
             <div class="inline-add-label">
-              <span>Có người chơi mới? Thêm nhanh &amp; chọn ngay</span>
-              <span id="quickTypeFeeHint" style="color:var(--amber);">+20.000đ tiền sân</span>
+              <span>Có người chơi mới? Thêm 1 hoặc nhiều tên</span>
+              <button type="button" class="btn btn-outline btn-xs" id="openBulkAddBtn" title="Mở ô dán danh sách nhiều dòng">+ Nhiều dòng</button>
             </div>
             <div class="inline-add-row">
-              <input type="text" class="text-input" id="quickNameInput" placeholder="Nhập tên khách mới..." autocomplete="off" maxlength="40" style="min-height:44px;font-size:0.89rem;" />
+              <input type="text" class="text-input" id="quickNameInput" placeholder="1 tên hoặc nhiều tên cách bằng dấu phẩy..." autocomplete="off" style="min-height:44px;font-size:0.89rem;" />
               <button type="button" class="type-pill-toggle guest" id="quickTypeToggleBtn" title="Chạm để đổi Vãng lai / Đóng tháng">Vãng lai</button>
               <button type="submit" class="btn btn-primary btn-sm" id="quickAddBtn" style="min-height:44px;">+ Thêm</button>
             </div>
+            <div style="font-size:0.74rem;font-weight:600;color:var(--amber);margin-top:5px;" id="quickTypeFeeHint">+20.000đ tiền sân</div>
           </form>
 
           <div class="shuttle-row">
@@ -2760,6 +2789,104 @@
             });
         }
 
+        var lastKnownSnapshot = null;
+        var deletedCustomers = {};
+        var deletedSessions = {};
+
+        function recordWebDeletions(nextStateObj) {
+          if (!nextStateObj || typeof nextStateObj !== 'object') return;
+          var now = Date.now();
+          var nextCustIds = {};
+          (Array.isArray(nextStateObj.customerBank) ? nextStateObj.customerBank : []).forEach(function (c) {
+            if (c && c.id) {
+              nextCustIds[c.id] = true;
+              delete deletedCustomers[c.id];
+            }
+          });
+          var nextSessKeys = {};
+          if (nextStateObj.sessions && typeof nextStateObj.sessions === 'object') {
+            Object.keys(nextStateObj.sessions).forEach(function (dt) {
+              nextSessKeys[dt] = true;
+              delete deletedSessions[dt];
+            });
+          }
+          if (lastKnownSnapshot) {
+            (lastKnownSnapshot.customerBank || []).forEach(function (c) {
+              if (c && c.id && !nextCustIds[c.id]) {
+                deletedCustomers[c.id] = {
+                  name: c.name || 'deleted',
+                  deletedAt: Math.max(now, Number(c.updatedAt || 0) + 1)
+                };
+              }
+            });
+            Object.keys(lastKnownSnapshot.sessions || {}).forEach(function (dt) {
+              if (!nextSessKeys[dt]) {
+                var prevS = lastKnownSnapshot.sessions[dt];
+                deletedSessions[dt] = Math.max(now, Number((prevS && prevS.updatedAt) || 0) + 1);
+              }
+            });
+          }
+          lastKnownSnapshot = JSON.parse(JSON.stringify(nextStateObj));
+        }
+
+        function buildWebPushData(baseState) {
+          var copy = JSON.parse(JSON.stringify(baseState || {}));
+          var bank = Array.isArray(copy.customerBank) ? copy.customerBank : [];
+          var presentIds = {};
+          bank.forEach(function (c) { if (c && c.id) presentIds[c.id] = true; });
+          Object.keys(deletedCustomers).forEach(function (id) {
+            if (presentIds[id]) return;
+            var t = deletedCustomers[id];
+            bank.push({
+              id: id,
+              name: t.name || 'deleted',
+              type: 'guest',
+              phone: '',
+              note: '',
+              archived: false,
+              createdAt: t.deletedAt,
+              updatedAt: t.deletedAt,
+              deleted: true
+            });
+          });
+          copy.customerBank = bank;
+          var sessions = (copy.sessions && typeof copy.sessions === 'object') ? copy.sessions : {};
+          Object.keys(deletedSessions).forEach(function (dt) {
+            if (sessions[dt]) return;
+            sessions[dt] = {
+              date: dt,
+              note: '',
+              players: [],
+              matches: [],
+              updatedAt: deletedSessions[dt],
+              deleted: true
+            };
+          });
+          copy.sessions = sessions;
+          return copy;
+        }
+
+        function stripTombstonedFromRemote(remoteData) {
+          if (!remoteData || typeof remoteData !== 'object') return remoteData;
+          if (Array.isArray(remoteData.customerBank)) {
+            remoteData.customerBank = remoteData.customerBank.filter(function (c) {
+              if (!c || c.deleted) return false;
+              var t = deletedCustomers[c.id];
+              if (t && Number(c.updatedAt || 0) <= t.deletedAt) return false;
+              return true;
+            });
+          }
+          if (remoteData.sessions && typeof remoteData.sessions === 'object') {
+            Object.keys(remoteData.sessions).forEach(function (dt) {
+              var s = remoteData.sessions[dt];
+              if (!s || s.deleted || (deletedSessions[dt] && Number(s.updatedAt || 0) <= deletedSessions[dt])) {
+                delete remoteData.sessions[dt];
+              }
+            });
+          }
+          return remoteData;
+        }
+
         function push(replaceAll) {
           if (hasAndroidBridge()) {
             if (replaceAll) window.AndroidBridge.pushSheetsSync();
@@ -2775,14 +2902,22 @@
             action: 'push',
             replaceAll: Boolean(replaceAll),
             lastUpdated: state.lastUpdated || Date.now(),
-            data: state
+            data: replaceAll ? state : buildWebPushData(state)
           };
           if (isWebSessionValid()) payload.sessionToken = memorySession.token;
           webPost(webAppUrl, payload)
             .then(function (resp) {
               lastSyncedAt = Date.now();
               pendingQueue = [];
-              if (!replaceAll && resp.data) window.__applyCloudState(JSON.stringify(resp.data), false);
+              if (resp.data) {
+                var cleanRemote = stripTombstonedFromRemote(resp.data);
+                deletedCustomers = {};
+                deletedSessions = {};
+                if (!replaceAll) {
+                  window.__applyCloudState(JSON.stringify(cleanRemote), false);
+                  lastKnownSnapshot = JSON.parse(JSON.stringify(state));
+                }
+              }
               emitLocalState({ message: 'Đã đồng bộ lên Google Sheets.' });
             })
             .catch(function (err) {
@@ -2795,7 +2930,10 @@
           push(false);
         }
 
-        function queueAutoPush() {
+        function queueAutoPush(serialized) {
+          try {
+            recordWebDeletions(serialized ? JSON.parse(serialized) : state);
+          } catch (e) {}
           if (!canSync()) return;
           clearTimeout(autoPushTimer);
           autoPushTimer = setTimeout(function () { push(false); }, 1200);
@@ -4328,6 +4466,36 @@
         }
       }
 
+      function fitPickerNames(container) {
+        if (!container) return;
+        var nameEls = container.querySelectorAll('.pick-btn span.name');
+        for (var i = 0; i < nameEls.length; i++) {
+          var el = nameEls[i];
+          var isSingle = el.classList.contains('single-word');
+          var maxPx = isSingle ? 30 : 25;
+          var minPx = 13;
+          var maxW = el.clientWidth;
+          if (!maxW || maxW < 40) continue;
+          var lo = minPx;
+          var hi = maxPx;
+          var best = minPx;
+          while (lo <= hi) {
+            var mid = Math.floor((lo + hi) / 2);
+            el.style.fontSize = mid + 'px';
+            var maxH = isSingle ? Math.ceil(mid * 1.25) : Math.ceil(mid * 1.12 * 2 + 2);
+            var fitsW = el.scrollWidth <= maxW + 1;
+            var fitsH = el.scrollHeight <= maxH;
+            if (fitsW && fitsH) {
+              best = mid;
+              lo = mid + 1;
+            } else {
+              hi = mid - 1;
+            }
+          }
+          el.style.fontSize = best + 'px';
+        }
+      }
+
       function renderMatchComposer(session) {
         document.getElementById('modeDoubles').classList.toggle('active', ui.matchModeType === 'doubles');
         document.getElementById('modeSingles').classList.toggle('active', ui.matchModeType === 'singles');
@@ -4444,16 +4612,21 @@
               subTxt = (item.type === 'monthly' ? 'ĐT' : 'VL') + (item.isToday ? ' • Đã vào' : '');
             }
             var badgeTxt = editing ? '✎' : (isSel ? (orderIdx + 1) : '+');
+            var cleanLen = item.name.length;
+            var isSingleWord = item.name.indexOf(' ') === -1;
+            var sizeCls = cleanLen <= 4 ? 'name-xl' : (cleanLen <= 8 ? 'name-lg' : (cleanLen <= 12 ? 'name-md' : 'name-sm'));
+            var nameCls = 'name ' + sizeCls + (isSingleWord ? ' single-word' : '');
             return (
               '<button type="button" class="' + cls + '" data-upick-id="' + escapeHtml(item.playerId) + '" data-upick-name="' + escapeHtml(item.name) + '" data-upick-type="' + escapeHtml(item.type) + '"' + (!editing && isFull && !isSel ? ' disabled' : '') + '>' +
                 '<div class="pick-main">' +
-                  '<span class="name">' + escapeHtml(item.name) + '</span>' +
+                  '<span class="' + nameCls + '">' + escapeHtml(item.name) + '</span>' +
                   '<span class="sub">' + subTxt + '</span>' +
                 '</div>' +
                 '<span class="pick-order">' + badgeTxt + '</span>' +
               '</button>'
             );
           }).join('') + '</div>';
+          fitPickerNames(container);
         }
 
         var shuttleInput = document.getElementById('shuttleCountInput');
@@ -4768,7 +4941,63 @@
         document.getElementById('quickAddForm').addEventListener('submit', function (e) {
           e.preventDefault();
           var input = document.getElementById('quickNameInput');
-          if (handleQuickAddPlayer(input.value, ui.quickAddType)) {
+          var raw = String(input.value || '');
+          if (/[,;\n]/.test(raw)) {
+            var parts = raw.split(/[\n,;]+/).map(normalizeName).filter(Boolean);
+            if (parts.length === 0) {
+              showToast('Vui lòng nhập ít nhất 1 tên khách hàng');
+              input.focus();
+              return;
+            }
+            if (parts.length === 1) {
+              if (handleQuickAddPlayer(parts[0], ui.quickAddType)) {
+                input.value = '';
+              }
+              return;
+            }
+            var existingKeys = {};
+            state.customerBank.forEach(function (c) { existingKeys[nameKey(c.name)] = c.name; });
+            var seenInBatch = {};
+            var addedCount = 0;
+            var dupNames = [];
+            var targetType = ui.quickAddType === 'monthly' ? 'monthly' : 'guest';
+            var now = Date.now();
+            parts.forEach(function (nm) {
+              var cleanNm = nm.slice(0, 40);
+              var key = nameKey(cleanNm);
+              if (existingKeys.hasOwnProperty(key) || seenInBatch.hasOwnProperty(key)) {
+                dupNames.push(cleanNm);
+                return;
+              }
+              seenInBatch[key] = true;
+              existingKeys[key] = cleanNm;
+              state.customerBank.unshift({
+                id: uid('c'),
+                name: cleanNm,
+                type: targetType,
+                phone: '',
+                note: '',
+                archived: false,
+                createdAt: now - addedCount,
+                updatedAt: now
+              });
+              addedCount += 1;
+            });
+            if (addedCount === 0) {
+              showToast('Không thể tạo trùng — tên đã tồn tại: ' + dupNames.slice(0, 4).join(', ') + (dupNames.length > 4 ? ' (+' + (dupNames.length - 4) + ')' : ''));
+              input.focus();
+              return;
+            }
+            saveState();
+            input.value = '';
+            render();
+            var label = targetType === 'monthly' ? 'đóng tháng' : 'vãng lai';
+            showToast(dupNames.length > 0
+              ? ('Đã thêm ' + addedCount + ' khách ' + label + ' • Bỏ qua ' + dupNames.length + ' tên trùng')
+              : ('Đã thêm ' + addedCount + ' khách ' + label));
+            return;
+          }
+          if (handleQuickAddPlayer(raw, ui.quickAddType)) {
             input.value = '';
           }
         });
@@ -4856,6 +5085,9 @@
 
         // Bulk Add Modal
         document.getElementById('openBulkAddBtn').addEventListener('click', function () {
+          ui.bulkType = ui.quickAddType === 'monthly' ? 'monthly' : 'guest';
+          document.getElementById('bulkTypeMonthly').classList.toggle('active', ui.bulkType === 'monthly');
+          document.getElementById('bulkTypeGuest').classList.toggle('active', ui.bulkType === 'guest');
           var bulkErr = document.getElementById('bulkError');
           if (bulkErr) { bulkErr.textContent = ''; bulkErr.classList.remove('show'); }
           document.getElementById('bulkModal').classList.add('open');

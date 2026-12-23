@@ -146,13 +146,13 @@
     }
 
     .cloud-pill {
-      display: none;
+      display: inline-flex;
       align-items: center;
       gap: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.16);
       color: #FFFFFF;
-      font-size: 0.66rem;
+      font-size: 0.68rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
@@ -160,9 +160,9 @@
     }
 
     .cloud-pill.show { display: inline-flex; }
-    .cloud-pill.is-synced { background: rgba(16, 185, 129, 0.24); border-color: rgba(167, 243, 208, 0.55); }
-    .cloud-pill.is-syncing { background: rgba(251, 191, 36, 0.22); border-color: rgba(253, 230, 138, 0.55); }
-    .cloud-pill.is-error { background: rgba(239, 68, 68, 0.34); border-color: rgba(254, 202, 202, 0.72); }
+    .cloud-pill.is-synced { background: rgba(16, 185, 129, 0.28); border-color: rgba(167, 243, 208, 0.65); }
+    .cloud-pill.is-syncing { background: rgba(251, 191, 36, 0.28); border-color: rgba(253, 230, 138, 0.68); }
+    .cloud-pill.is-error { background: rgba(239, 68, 68, 0.4); border-color: rgba(254, 202, 202, 0.78); }
 
     .cloud-dot {
       width: 6px;
@@ -171,6 +171,84 @@
       background: currentColor;
       flex-shrink: 0;
     }
+
+    /* Prominent Sync Status Strip inside Header */
+    .sync-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 7px 8px 7px 11px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .sync-strip:active { transform: scale(0.99); }
+    .sync-strip.is-synced { background: rgba(16, 185, 129, 0.22); border-color: rgba(167, 243, 208, 0.5); }
+    .sync-strip.is-syncing,
+    .sync-strip.is-queued { background: rgba(245, 158, 11, 0.24); border-color: rgba(253, 230, 138, 0.6); }
+    .sync-strip.is-error,
+    .sync-strip.is-unauthorized { background: rgba(220, 38, 38, 0.34); border-color: rgba(254, 202, 202, 0.72); }
+
+    .sync-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .sync-strip-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #CBD5E1;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14);
+    }
+    .sync-strip.is-synced .sync-strip-dot { background: #34D399; }
+    .sync-strip.is-syncing .sync-strip-dot,
+    .sync-strip.is-queued .sync-strip-dot { background: #FBBF24; }
+    .sync-strip.is-error .sync-strip-dot,
+    .sync-strip.is-unauthorized .sync-strip-dot { background: #FCA5A5; }
+
+    .sync-strip-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+    .sync-strip-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sync-strip-sub {
+      font-size: 0.69rem;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sync-strip-btn {
+      background: rgba(255, 255, 255, 0.94);
+      color: #004D43;
+      border: none;
+      border-radius: 9px;
+      padding: 0 11px;
+      min-height: 32px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .sync-strip-btn:active { transform: scale(0.96); }
 
     .header-actions {
       display: flex;
@@ -1489,6 +1567,145 @@
     .date-bar-actions.is-empty { display: none; }
 
     svg { flex-shrink: 0; }
+
+    /* Google Sheets Sync UI */
+    .sync-status-card {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+    }
+    .sync-status-card.is-synced { background: var(--paid-soft); border-color: var(--paid-border); }
+    .sync-status-card.is-syncing { background: #FEF9E7; border-color: #F4D03F; }
+    .sync-status-card.is-error,
+    .sync-status-card.is-unauthorized { background: var(--danger-soft); border-color: #F5C2C2; }
+    .sync-status-card.is-queued { background: var(--amber-soft); border-color: var(--amber-border); }
+
+    .sync-status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .sync-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .sync-status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--slate);
+      flex-shrink: 0;
+    }
+    .sync-status-card.is-synced .sync-status-dot { background: var(--paid); }
+    .sync-status-card.is-syncing .sync-status-dot { background: #D97706; }
+    .sync-status-card.is-error .sync-status-dot,
+    .sync-status-card.is-unauthorized .sync-status-dot { background: var(--danger); }
+    .sync-status-card.is-queued .sync-status-dot { background: var(--amber); }
+
+    .sync-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .sync-pending-pill {
+      display: none;
+      background: var(--amber);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .sync-pending-pill.show { display: inline-flex; }
+
+    .sync-url-row {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+    .sync-url-row .text-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+    }
+    .sync-url-row .btn {
+      flex-shrink: 0;
+      min-height: 44px;
+    }
+
+    .pw-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pw-input-wrap .text-input {
+      width: 100%;
+      padding-right: 48px;
+      min-height: 46px;
+    }
+    .pw-toggle-btn {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 100%;
+      width: 46px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .sync-note-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .sync-error-box {
+      display: none;
+      background: var(--danger-soft);
+      border: 1px solid #F5C2C2;
+      color: var(--danger);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .sync-error-box.show { display: block; }
+
+    .legacy-details {
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      margin-top: 12px;
+    }
+    .legacy-details summary {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+    }
   </style>
 </head>
 <body>
@@ -1510,9 +1727,9 @@
             <div class="brand-date">
               <span id="todayDateLabel">Hôm nay</span>
               <span class="past-badge" id="pastDayBadge" style="display:none;">Đang xem ngày cũ</span>
-              <button type="button" class="cloud-pill" id="cloudStatusBtn" title="Trạng thái cơ sở dữ liệu">
+              <button type="button" class="cloud-pill show" id="cloudStatusBtn" title="Trạng thái đồng bộ Google Sheets">
                 <span class="cloud-dot" aria-hidden="true"></span>
-                <span id="cloudStatusText">Đang tải DB...</span>
+                <span id="cloudStatusText">Auto Sync</span>
               </button>
             </div>
           </div>
@@ -1535,6 +1752,18 @@
             <span>Copy</span>
           </button>
         </div>
+      </div>
+
+      <!-- Always-visible Google Sheets Sync Status Strip -->
+      <div class="sync-strip is-synced" id="syncStrip" role="button" tabindex="0" aria-label="Mở cài đặt đồng bộ Google Sheets">
+        <div class="sync-strip-left">
+          <span class="sync-strip-dot" aria-hidden="true"></span>
+          <div class="sync-strip-text">
+            <span class="sync-strip-title" id="syncStripTitle">Tự động đồng bộ Google Sheets</span>
+            <span class="sync-strip-sub" id="syncStripSub">Đồng bộ hai chiều tự động • Lưu offline an toàn</span>
+          </div>
+        </div>
+        <button type="button" class="sync-strip-btn" id="syncStripActionBtn">Đồng bộ</button>
       </div>
 
       <div class="kpi-grid">
@@ -1911,6 +2140,7 @@
         <button type="button" class="seg-btn" id="bulkTypeGuest" data-bulk-type="guest"><span>Khách vãng lai</span></button>
       </div>
       <textarea class="textarea-input" id="bulkNamesInput" placeholder="Ví dụ:&#10;Anh Minh&#10;Chị Lan&#10;Tuấn, Hùng, Nam"></textarea>
+      <p class="sync-error-box" id="bulkError" role="alert" style="margin-top:8px;margin-bottom:0;"></p>
       <div class="modal-actions" style="margin-top:12px;">
         <button type="button" class="btn btn-outline btn-sm" id="bulkCancelBtn">Huỷ</button>
         <button type="button" class="btn btn-primary btn-sm" id="bulkSaveBtn">Thêm vào kho</button>
@@ -1929,6 +2159,7 @@
       <div class="field-group">
         <label class="field-label" for="editCustName">Tên khách hàng</label>
         <input type="text" class="text-input" id="editCustName" maxlength="40" />
+        <p class="sync-error-box" id="editCustError" role="alert" style="margin-top:6px;margin-bottom:0;"></p>
       </div>
       <div class="field-group">
         <label class="field-label">Loại khách mặc định</label>
@@ -1968,46 +2199,127 @@
     </div>
   </div>
 
-  <!-- Backup & Firebase RTDB Modal -->
+  <!-- Google Sheets Sync & Backup Modal -->
   <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="accountModalTitle">Firebase &amp; Sao lưu dữ liệu</h3>
-        <button type="button" class="btn btn-outline btn-sm" id="accountModalCloseBtn">Đóng</button>
+        <h3 id="accountModalTitle">Đồng bộ Google Sheets &amp; Sao lưu</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="accountModalCloseBtn" style="min-height:44px;">Đóng</button>
       </div>
-      <p id="accountModalInfo">Dữ liệu luôn được lưu tự động trên máy (SQLite). Dán link Firebase Realtime Database bên dưới để đồng bộ qua mạng không cần đăng nhập.</p>
+      <p id="accountModalInfo" style="margin-top:0;">Dữ liệu tự động đồng bộ hai chiều với Google Sheets (không cần đăng nhập thủ công) và luôn được lưu offline an toàn trên máy.</p>
 
-      <div class="field-group">
-        <label class="field-label" for="rtdbUrlInput">Link Firebase Realtime Database</label>
-        <input type="url" class="text-input" id="rtdbUrlInput" placeholder="https://san-cau-long-xxxx-default-rtdb.asia-southeast1.firebasedatabase.app/" autocomplete="off" style="width:100%;" />
-      </div>
-
-      <p id="rtdbStatusMsg" style="display:none; font-size:0.8rem; font-weight:600; padding:8px 10px; border-radius:10px; margin-bottom:10px;"></p>
-
-      <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
-        <button type="button" class="btn btn-primary" id="rtdbConnectBtn" style="width:100%; justify-content:center;">
-          Kết nối &amp; Đồng bộ Firebase
-        </button>
-        <div id="rtdbConnectedActions" style="display:none; grid-template-columns:1fr 1fr; gap:8px;">
-          <button type="button" class="btn btn-outline btn-sm" id="rtdbPullBtn" style="justify-content:center;">Tải từ Firebase</button>
-          <button type="button" class="btn btn-outline btn-sm" id="rtdbPushBtn" style="justify-content:center;">Đẩy lên Firebase</button>
+      <!-- Live Sync Status Card -->
+      <div class="sync-status-card is-synced" id="sheetsStatusCard">
+        <div class="sync-status-top">
+          <span class="sync-status-badge">
+            <span class="sync-status-dot" aria-hidden="true"></span>
+            <span id="sheetsStatusTitle">Đã bật tự động đồng bộ</span>
+          </span>
+          <span class="sync-pending-pill" id="sheetsPendingPill">0 chờ gửi</span>
         </div>
-        <button type="button" class="btn btn-danger-soft btn-sm" id="rtdbDisconnectBtn" style="display:none; width:100%; justify-content:center;">
-          Ngắt kết nối Firebase
-        </button>
+        <div class="sync-meta" id="sheetsStatusMeta">Ứng dụng tự động tải và gửi dữ liệu khi mở app hoặc có thay đổi.</div>
       </div>
 
+      <p class="sync-error-box" id="sheetsInlineMsg" role="alert"></p>
+
+      <!-- Sync Actions -->
+      <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+        <button type="button" class="btn btn-primary" id="sheetsOpenLoginBtn" style="display:none; width:100%; min-height:48px; justify-content:center;">
+          Đăng nhập &amp; Bật đồng bộ
+        </button>
+
+        <div id="sheetsLoggedInActions" style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" class="btn btn-primary" id="sheetsSyncNowBtn" style="width:100%; min-height:48px; justify-content:center;">
+            Đồng bộ ngay
+          </button>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" id="sheetsPullBtn" style="min-height:44px; justify-content:center;">Tải về (Pull)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="sheetsPushBtn" style="min-height:44px; justify-content:center;">Đẩy lên (Push)</button>
+          </div>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="sheetsLogoutBtn" style="display:none; width:100%; min-height:44px; justify-content:center;">
+            Đăng xuất sync
+          </button>
+        </div>
+      </div>
+
+      <!-- Web App URL Setting -->
+      <div class="field-group" style="border-top:1px dashed var(--border); padding-top:12px;">
+        <label class="field-label" for="sheetsUrlInput">Cài đặt Web App URL (Google Apps Script)</label>
+        <div class="sync-url-row">
+          <input type="url" class="text-input" id="sheetsUrlInput" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+          <button type="button" class="btn btn-outline btn-sm" id="sheetsSaveUrlBtn">Lưu URL</button>
+        </div>
+      </div>
+
+      <!-- Manual JSON Backup -->
       <div style="border-top:1px dashed var(--border); padding-top:12px;">
         <div class="field-label" style="margin-bottom:8px;">Sao lưu thủ công (File JSON)</div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button type="button" class="btn btn-outline btn-sm" id="exportBackupBtn" style="justify-content:center;">
+          <button type="button" class="btn btn-outline btn-sm" id="exportBackupBtn" style="min-height:44px; justify-content:center;">
             Xuất file JSON
           </button>
-          <button type="button" class="btn btn-outline btn-sm" id="importBackupBtn" style="justify-content:center;">
+          <button type="button" class="btn btn-outline btn-sm" id="importBackupBtn" style="min-height:44px; justify-content:center;">
             Khôi phục JSON
           </button>
         </div>
       </div>
+
+      <!-- Optional Legacy Firebase RTDB -->
+      <details class="legacy-details">
+        <summary>Tùy chọn cũ: Link Firebase Realtime Database</summary>
+        <div class="field-group" style="margin-top:8px;">
+          <label class="field-label" for="rtdbUrlInput">Link Firebase Realtime Database</label>
+          <input type="url" class="text-input" id="rtdbUrlInput" placeholder="https://san-cau-long-xxxx-default-rtdb.asia-southeast1.firebasedatabase.app/" autocomplete="off" style="width:100%;" />
+        </div>
+        <p id="rtdbStatusMsg" style="display:none; font-size:0.8rem; font-weight:600; padding:8px 10px; border-radius:10px; margin-bottom:10px;"></p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="rtdbConnectBtn" style="width:100%; min-height:44px; justify-content:center;">
+            Kết nối &amp; Đồng bộ Firebase
+          </button>
+          <div id="rtdbConnectedActions" style="display:none; grid-template-columns:1fr 1fr; gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" id="rtdbPullBtn" style="min-height:44px; justify-content:center;">Tải từ Firebase</button>
+            <button type="button" class="btn btn-outline btn-sm" id="rtdbPushBtn" style="min-height:44px; justify-content:center;">Đẩy lên Firebase</button>
+          </div>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="rtdbDisconnectBtn" style="display:none; width:100%; min-height:44px; justify-content:center;">
+            Ngắt kết nối Firebase
+          </button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- Google Sheets Sync Login Modal -->
+  <div class="modal-backdrop" id="sheetsLoginModal" role="dialog" aria-modal="true" aria-labelledby="sheetsLoginTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="sheetsLoginTitle">Đăng nhập đồng bộ Sheets</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="sheetsLoginCloseBtn" style="min-height:44px;">Đóng</button>
+      </div>
+      <div class="sync-note-box">
+        Mật khẩu không bao giờ được lưu trên máy. Ứng dụng chỉ giữ session token tạm thời (mã hóa an toàn, tự hết hạn sau 7 ngày). Khi chưa đăng nhập, mọi dữ liệu offline vẫn hoạt động bình thường.
+      </div>
+      <form id="sheetsLoginForm" autocomplete="on" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="sheetsLoginUrl">Web App URL (Apps Script)</label>
+          <input type="url" class="text-input" id="sheetsLoginUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" style="width:100%; min-height:46px;" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sheetsLoginUser">Tên đăng nhập</label>
+          <input type="text" class="text-input" id="sheetsLoginUser" placeholder="Ví dụ: admin" autocomplete="username" autocapitalize="none" spellcheck="false" style="width:100%; min-height:46px;" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sheetsLoginPass">Mật khẩu / Mã truy cập</label>
+          <div class="pw-input-wrap">
+            <input type="password" class="text-input" id="sheetsLoginPass" placeholder="Nhập mật khẩu đồng bộ..." autocomplete="current-password" required />
+            <button type="button" class="pw-toggle-btn" id="sheetsTogglePwBtn" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
+          </div>
+        </div>
+        <p class="sync-error-box" id="sheetsLoginError" role="alert"></p>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
+          <button type="button" class="btn btn-outline" id="sheetsLoginCancelBtn" style="min-height:46px;">Để sau (Offline)</button>
+          <button type="submit" class="btn btn-primary" id="sheetsLoginSubmitBtn" style="min-height:46px; flex:1; justify-content:center;">Đăng nhập đồng bộ</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -2096,11 +2408,37 @@
       }
 
       function normalizeName(name) {
-        return String(name || '').trim().replace(/\s+/g, ' ');
+        var s = String(name || '');
+        if (typeof s.normalize === 'function') s = s.normalize('NFC');
+        return s.trim().replace(/\s+/g, ' ');
       }
 
       function nameKey(name) {
         return normalizeName(name).toLowerCase();
+      }
+
+      function dedupeCustomerBank(bank) {
+        if (!Array.isArray(bank)) return [];
+        var byKey = {};
+        var order = [];
+        bank.forEach(function (c) {
+          if (!c || typeof c !== 'object') return;
+          var clean = normalizeName(c.name);
+          if (!clean) return;
+          c.name = clean;
+          var k = nameKey(clean);
+          var existing = byKey[k];
+          if (!existing) {
+            byKey[k] = c;
+            order.push(k);
+            return;
+          }
+          var curUpd = Number(existing.updatedAt || 0);
+          var nextUpd = Number(c.updatedAt || 0);
+          var preferNext = nextUpd > curUpd || (nextUpd === curUpd && existing.archived && !c.archived);
+          if (preferNext) byKey[k] = c;
+        });
+        return order.map(function (k) { return byKey[k]; });
       }
 
       function uid(prefix) {
@@ -2178,7 +2516,7 @@
                 guestFee: Number(p.guestFee) >= 0 ? Number(p.guestFee) : DEFAULT_GUEST_FEE,
                 activeDate: typeof p.activeDate === 'string' && p.activeDate ? p.activeDate : getTodayIso(),
                 sessions: (p.sessions && typeof p.sessions === 'object') ? p.sessions : {},
-                customerBank: Array.isArray(p.customerBank) ? p.customerBank : []
+                customerBank: dedupeCustomerBank(Array.isArray(p.customerBank) ? p.customerBank : [])
               };
             }
           }
@@ -2215,19 +2553,483 @@
 
       function saveState() {
         try {
+          state.lastUpdated = Date.now();
           var serialized = JSON.stringify(state);
           localStorage.setItem(STORAGE_KEY_V2, serialized);
           if (!isApplyingCloudState && window.AndroidBridge && typeof window.AndroidBridge.saveStateToCloud === 'function') {
             window.AndroidBridge.saveStateToCloud(serialized);
+          } else if (!isApplyingCloudState && window.syncService && !hasAndroidBridge()) {
+            window.syncService.queueAutoPush(serialized);
           }
         } catch (e) {
           showToast('Không thể lưu dữ liệu vào trình duyệt');
         }
       }
 
+      function hasAndroidBridge() {
+        return Boolean(window.AndroidBridge && typeof window.AndroidBridge.loginSheetsSync === 'function');
+      }
+
+      // =====================================================================
+      //  MODULE syncService (Google Sheets qua Apps Script + Session Token)
+      //  - Không lưu mật khẩu dạng plain text ở frontend hay localStorage
+      //  - Trong app Android: ủy quyền AndroidBridge (TokenVault AES-GCM)
+      //  - Trong trình duyệt độc lập: giữ sessionToken CHỈ trong bộ nhớ RAM
+      // =====================================================================
+      var syncService = (function () {
+        var DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwhaNFbMuJOKuB0bQcShsn5GhqASKvDHNhdz9fhlXDmGh-AXnr3uQ4nauEFbanB4Uc/exec';
+        var DIRECT_SYNC_ENABLED = true;
+        var memorySession = {
+          token: '',
+          username: '',
+          displayName: '',
+          expiresAt: 0
+        };
+        var webAppUrl = DEFAULT_WEB_APP_URL;
+        var lastSyncedAt = 0;
+        var pendingQueue = [];
+        var autoPushTimer = null;
+        var currentState = {
+          status: DIRECT_SYNC_ENABLED ? 'synced' : 'logged_out',
+          statusLabel: DIRECT_SYNC_ENABLED ? 'Đã bật tự động đồng bộ' : 'Chưa đăng nhập sync',
+          webAppUrl: DEFAULT_WEB_APP_URL,
+          isLoggedIn: DIRECT_SYNC_ENABLED,
+          username: DIRECT_SYNC_ENABLED ? 'Google Sheets' : '',
+          displayName: DIRECT_SYNC_ENABLED ? 'Đồng bộ tự động' : '',
+          expiresAt: 0,
+          lastSyncedAt: 0,
+          pendingCount: 0,
+          message: '',
+          isError: false
+        };
+
+        function formatTimeShort(ts) {
+          if (!ts || ts <= 0) return '';
+          var d = new Date(ts);
+          var hh = String(d.getHours()).padStart(2, '0');
+          var mm = String(d.getMinutes()).padStart(2, '0');
+          var dd = String(d.getDate()).padStart(2, '0');
+          var mo = String(d.getMonth() + 1).padStart(2, '0');
+          return hh + ':' + mm + ' ' + dd + '/' + mo;
+        }
+
+        function formatExpiryDate(ts) {
+          if (!ts || ts <= 0) return '';
+          var d = new Date(ts);
+          return String(d.getDate()).padStart(2, '0') + '/' +
+            String(d.getMonth() + 1).padStart(2, '0') + '/' +
+            d.getFullYear();
+        }
+
+        function isWebSessionValid() {
+          return Boolean(memorySession.token && memorySession.expiresAt > Date.now());
+        }
+
+        function canSync() {
+          return isWebSessionValid() || (DIRECT_SYNC_ENABLED && Boolean(webAppUrl));
+        }
+
+        function emitLocalState(overrides) {
+          var connected = canSync();
+          currentState = Object.assign({
+            status: connected ? (pendingQueue.length > 0 ? 'queued' : 'synced') : 'logged_out',
+            statusLabel: connected
+              ? (pendingQueue.length > 0 ? 'Chờ mạng gửi lại' : 'Đã đồng bộ')
+              : 'Chưa cấu hình URL',
+            webAppUrl: webAppUrl,
+            isLoggedIn: connected,
+            username: memorySession.username || (DIRECT_SYNC_ENABLED && webAppUrl ? 'Google Sheets' : ''),
+            displayName: memorySession.displayName || (DIRECT_SYNC_ENABLED && webAppUrl ? 'Đồng bộ tự động' : ''),
+            expiresAt: memorySession.expiresAt,
+            lastSyncedAt: lastSyncedAt,
+            pendingCount: pendingQueue.length,
+            message: '',
+            isError: false
+          }, overrides || {});
+          applySyncStateToUI(currentState);
+        }
+
+        function clearWebSession() {
+          memorySession = { token: '', username: '', displayName: '', expiresAt: 0 };
+        }
+
+        async function webPost(url, payload) {
+          var res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          var data = await res.json();
+          if (res.status === 401 || data.status === 401 || data.error === 'UNAUTHORIZED') {
+            clearWebSession();
+            emitLocalState({ status: 'unauthorized', statusLabel: 'Phiên hết hạn', isLoggedIn: false, message: data.message || 'Phiên đăng nhập đã hết hạn.', isError: true });
+            window.__openSheetsLoginModal(data.message || 'Phiên đăng nhập đã hết hạn (401). Vui lòng đăng nhập lại.');
+            throw new Error(data.message || '401 Unauthorized');
+          }
+          if (!data.ok) {
+            throw new Error(data.message || 'Lỗi máy chủ đồng bộ.');
+          }
+          return data;
+        }
+
+        function saveUrl(rawUrl) {
+          var clean = String(rawUrl || '').trim();
+          if (hasAndroidBridge()) {
+            window.AndroidBridge.saveSheetsUrl(clean);
+            return;
+          }
+          if (!/^https:\/\/script\.google\.com\/macros\/.+\/exec$/i.test(clean)) {
+            emitLocalState({ message: 'URL phải có dạng https://script.google.com/macros/s/.../exec', isError: true });
+            return;
+          }
+          if (webAppUrl && webAppUrl !== clean) {
+            clearWebSession();
+            pendingQueue = [];
+          }
+          webAppUrl = clean;
+          emitLocalState({ message: 'Đã lưu Web App URL.', isError: false });
+        }
+
+        function login(rawUrl, username, password) {
+          var cleanUrl = String(rawUrl || '').trim();
+          var cleanUser = String(username || '').trim();
+          var rawPass = String(password || '');
+          if (hasAndroidBridge()) {
+            window.AndroidBridge.loginSheetsSync(cleanUrl, cleanUser, rawPass);
+            return;
+          }
+          emitLocalState({ status: 'syncing', statusLabel: 'Đang đồng bộ...', message: 'Đang xác thực...' });
+          webPost(cleanUrl, { action: 'login', username: cleanUser, password: rawPass })
+            .then(function (resp) {
+              webAppUrl = cleanUrl;
+              memorySession = {
+                token: String(resp.sessionToken || ''),
+                username: String(resp.username || cleanUser),
+                displayName: String(resp.displayName || cleanUser),
+                expiresAt: Number(resp.expiresAt || 0)
+              };
+              emitLocalState({ message: 'Đăng nhập thành công!' });
+              if (window.__onSheetsLoginResult) window.__onSheetsLoginResult(true, 'Đăng nhập thành công!');
+              syncNow();
+            })
+            .catch(function (err) {
+              var msg = (err && err.message) ? err.message : 'Đăng nhập thất bại.';
+              emitLocalState({ status: 'error', statusLabel: 'Lỗi đồng bộ', message: msg, isError: true });
+              if (window.__onSheetsLoginResult) window.__onSheetsLoginResult(false, msg);
+            });
+        }
+
+        function logout() {
+          if (hasAndroidBridge()) {
+            window.AndroidBridge.logoutSheetsSync();
+            return;
+          }
+          var token = memorySession.token;
+          clearWebSession();
+          pendingQueue = [];
+          if (webAppUrl && token) {
+            fetch(webAppUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'logout', sessionToken: token })
+            }).catch(function () {});
+          }
+          emitLocalState({ status: 'logged_out', statusLabel: 'Chưa đăng nhập sync', message: 'Đã đăng xuất đồng bộ.' });
+        }
+
+        function pull() {
+          if (hasAndroidBridge()) {
+            window.AndroidBridge.pullSheetsSync();
+            return;
+          }
+          if (!canSync()) {
+            emitLocalState({ message: 'Vui lòng cấu hình Web App URL để tải dữ liệu.', isError: true });
+            return;
+          }
+          emitLocalState({ status: 'syncing', statusLabel: 'Đang đồng bộ...' });
+          var payload = { action: 'pull' };
+          if (isWebSessionValid()) payload.sessionToken = memorySession.token;
+          webPost(webAppUrl, payload)
+            .then(function (resp) {
+              lastSyncedAt = Date.now();
+              if (resp.data) window.__applyCloudState(JSON.stringify(resp.data), false);
+              emitLocalState({ message: 'Đã tải dữ liệu từ Google Sheets.' });
+            })
+            .catch(function (err) {
+              emitLocalState({ status: 'error', statusLabel: 'Lỗi đồng bộ', message: err.message, isError: true });
+            });
+        }
+
+        function push(replaceAll) {
+          if (hasAndroidBridge()) {
+            if (replaceAll) window.AndroidBridge.pushSheetsSync();
+            else window.AndroidBridge.syncSheetsNow();
+            return;
+          }
+          if (!canSync()) {
+            emitLocalState({ message: 'Vui lòng cấu hình Web App URL để đồng bộ.', isError: true });
+            return;
+          }
+          emitLocalState({ status: 'syncing', statusLabel: 'Đang đồng bộ...' });
+          var payload = {
+            action: 'push',
+            replaceAll: Boolean(replaceAll),
+            lastUpdated: state.lastUpdated || Date.now(),
+            data: state
+          };
+          if (isWebSessionValid()) payload.sessionToken = memorySession.token;
+          webPost(webAppUrl, payload)
+            .then(function (resp) {
+              lastSyncedAt = Date.now();
+              pendingQueue = [];
+              if (!replaceAll && resp.data) window.__applyCloudState(JSON.stringify(resp.data), false);
+              emitLocalState({ message: 'Đã đồng bộ lên Google Sheets.' });
+            })
+            .catch(function (err) {
+              pendingQueue = [Date.now()];
+              emitLocalState({ status: 'queued', statusLabel: 'Chờ mạng gửi lại', message: err.message, isError: true });
+            });
+        }
+
+        function syncNow() {
+          push(false);
+        }
+
+        function queueAutoPush() {
+          if (!canSync()) return;
+          clearTimeout(autoPushTimer);
+          autoPushTimer = setTimeout(function () { push(false); }, 1200);
+        }
+
+        function refreshState() {
+          if (hasAndroidBridge() && typeof window.AndroidBridge.requestSheetsSyncState === 'function') {
+            window.AndroidBridge.requestSheetsSyncState();
+          } else {
+            emitLocalState();
+          }
+        }
+
+        function setExternalState(s) {
+          if (s && typeof s === 'object') {
+            currentState = s;
+            applySyncStateToUI(currentState);
+          }
+        }
+
+        return {
+          saveUrl: saveUrl,
+          login: login,
+          logout: logout,
+          pull: pull,
+          push: push,
+          syncNow: syncNow,
+          queueAutoPush: queueAutoPush,
+          refreshState: refreshState,
+          getState: function () { return currentState; },
+          setExternalState: setExternalState,
+          formatTimeShort: formatTimeShort,
+          formatExpiryDate: formatExpiryDate
+        };
+      })();
+      window.syncService = syncService;
+
+      function applySyncStateToUI(s) {
+        if (!s) return;
+        var pill = document.getElementById('cloudStatusBtn');
+        var textEl = document.getElementById('cloudStatusText');
+        var strip = document.getElementById('syncStrip');
+        var stripTitle = document.getElementById('syncStripTitle');
+        var stripSub = document.getElementById('syncStripSub');
+        var stripBtn = document.getElementById('syncStripActionBtn');
+        var card = document.getElementById('sheetsStatusCard');
+        var titleEl = document.getElementById('sheetsStatusTitle');
+        var metaEl = document.getElementById('sheetsStatusMeta');
+        var pendingPill = document.getElementById('sheetsPendingPill');
+        var openLoginBtn = document.getElementById('sheetsOpenLoginBtn');
+        var loggedInActions = document.getElementById('sheetsLoggedInActions');
+        var logoutBtn = document.getElementById('sheetsLogoutBtn');
+        var urlInput = document.getElementById('sheetsUrlInput');
+        var loginUrlInput = document.getElementById('sheetsLoginUrl');
+        var inlineMsg = document.getElementById('sheetsInlineMsg');
+
+        var statusCode = String(s.status || 'logged_out');
+        var timeTxt = syncService.formatTimeShort(s.lastSyncedAt);
+        var expTxt = syncService.formatExpiryDate(s.expiresAt);
+        var hasTokenSession = Number(s.expiresAt || 0) > 0;
+
+        if (pill && textEl) {
+          pill.classList.add('show');
+          pill.classList.remove('is-synced', 'is-syncing', 'is-error');
+          if (statusCode === 'synced') {
+            pill.classList.add('is-synced');
+            textEl.textContent = timeTxt ? ('Synced ' + timeTxt.split(' ')[0]) : 'Auto Sync';
+          } else if (statusCode === 'syncing') {
+            pill.classList.add('is-syncing');
+            textEl.textContent = 'Đang đồng bộ...';
+          } else if (statusCode === 'queued') {
+            pill.classList.add('is-syncing');
+            textEl.textContent = 'Chờ gửi (' + (s.pendingCount || 1) + ')';
+          } else if (statusCode === 'error' || statusCode === 'unauthorized') {
+            pill.classList.add('is-error');
+            textEl.textContent = statusCode === 'unauthorized' ? 'Cần đăng nhập' : 'Lỗi sync';
+          } else {
+            textEl.textContent = 'Offline • Sync';
+          }
+          pill.title = s.isLoggedIn
+            ? ('Google Sheets tự động đồng bộ' + (timeTxt ? (' • ' + timeTxt) : ''))
+            : 'Bấm để cài đặt đồng bộ Google Sheets';
+        }
+
+        if (strip && stripTitle && stripSub && stripBtn) {
+          strip.classList.remove('is-synced', 'is-syncing', 'is-error', 'is-queued', 'is-unauthorized');
+          if (statusCode === 'synced' || statusCode === 'syncing' || statusCode === 'error' || statusCode === 'queued' || statusCode === 'unauthorized') {
+            strip.classList.add('is-' + statusCode);
+          }
+          if (statusCode === 'synced' && s.isLoggedIn) {
+            stripTitle.textContent = timeTxt ? ('Đã đồng bộ Google Sheets • ' + timeTxt) : 'Đã kết nối Google Sheets';
+            stripSub.textContent = hasTokenSession
+              ? ((s.username ? ('Tài khoản: ' + s.username + ' • ') : '') + 'Hạn phiên: ' + expTxt)
+              : 'Đồng bộ hai chiều tự động • Lưu offline an toàn';
+            stripBtn.textContent = 'Đồng bộ';
+          } else if (statusCode === 'syncing') {
+            stripTitle.textContent = 'Đang đồng bộ Google Sheets...';
+            stripSub.textContent = s.message || 'Vui lòng chờ giây lát';
+            stripBtn.textContent = 'Chi tiết';
+          } else if (statusCode === 'queued') {
+            stripTitle.textContent = 'Chờ mạng gửi lại (' + (s.pendingCount || 1) + ' thay đổi)';
+            stripSub.textContent = 'Dữ liệu đã lưu an toàn trên máy • Sẽ tự gửi khi có mạng';
+            stripBtn.textContent = 'Thử lại';
+          } else if (statusCode === 'unauthorized') {
+            stripTitle.textContent = 'Máy chủ yêu cầu đăng nhập';
+            stripSub.textContent = 'Dữ liệu offline vẫn an toàn • Bấm để đăng nhập';
+            stripBtn.textContent = 'Đăng nhập';
+          } else if (statusCode === 'error') {
+            stripTitle.textContent = 'Lỗi đồng bộ Google Sheets';
+            stripSub.textContent = s.message || 'Chạm để xem chi tiết hoặc thử lại';
+            stripBtn.textContent = 'Thử lại';
+          } else {
+            stripTitle.textContent = 'Chưa cấu hình Google Sheets URL';
+            stripSub.textContent = 'Đang lưu offline an toàn trên máy • Chạm để cài đặt';
+            stripBtn.textContent = 'Cài đặt';
+          }
+        }
+
+        if (card) {
+          card.classList.remove('is-synced', 'is-syncing', 'is-error', 'is-queued', 'is-unauthorized');
+          if (statusCode === 'synced' || statusCode === 'syncing' || statusCode === 'error' || statusCode === 'queued' || statusCode === 'unauthorized') {
+            card.classList.add('is-' + statusCode);
+          }
+        }
+        if (titleEl) {
+          titleEl.textContent = s.statusLabel || 'Đã bật tự động đồng bộ';
+        }
+        if (pendingPill) {
+          var pCount = Number(s.pendingCount || 0);
+          pendingPill.textContent = pCount + ' chờ gửi';
+          pendingPill.classList.toggle('show', pCount > 0);
+        }
+        if (metaEl) {
+          if (s.isLoggedIn) {
+            var parts = [];
+            if (hasTokenSession && s.username) {
+              parts.push('Tài khoản: ' + s.username);
+            } else {
+              parts.push('Tự động đồng bộ trực tiếp (không cần đăng nhập)');
+            }
+            if (timeTxt) parts.push('Đồng bộ gần nhất: ' + timeTxt);
+            else parts.push('Sẽ tự động đồng bộ khi có mạng');
+            if (hasTokenSession) parts.push('Phiên hết hạn: ' + expTxt);
+            metaEl.textContent = parts.join(' • ');
+          } else if (statusCode === 'unauthorized') {
+            metaEl.textContent = 'Máy chủ đang bật chế độ yêu cầu đăng nhập. Dữ liệu offline trên máy vẫn nguyên vẹn.';
+          } else {
+            metaEl.textContent = 'Chế độ offline: mọi thay đổi vẫn lưu an toàn trên thiết bị.';
+          }
+        }
+        if (openLoginBtn) openLoginBtn.style.display = (s.isLoggedIn || statusCode !== 'unauthorized') ? 'none' : 'inline-flex';
+        if (loggedInActions) loggedInActions.style.display = s.isLoggedIn ? 'flex' : 'none';
+        if (logoutBtn) logoutBtn.style.display = hasTokenSession ? 'inline-flex' : 'none';
+        if (urlInput && s.webAppUrl && document.activeElement !== urlInput) {
+          urlInput.value = s.webAppUrl;
+        }
+        if (loginUrlInput && s.webAppUrl && document.activeElement !== loginUrlInput && !loginUrlInput.value) {
+          loginUrlInput.value = s.webAppUrl;
+        }
+        if (inlineMsg) {
+          if (s.message && s.isError) {
+            inlineMsg.textContent = String(s.message);
+            inlineMsg.classList.add('show');
+          } else {
+            inlineMsg.textContent = '';
+            inlineMsg.classList.remove('show');
+          }
+        }
+      }
+
+      window.__onSheetsSyncState = function (jsonStr) {
+        try {
+          var parsed = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
+          syncService.setExternalState(parsed);
+        } catch (e) {}
+      };
+
+      window.__openSheetsLoginModal = function (reason) {
+        var cur = syncService.getState();
+        var urlInput = document.getElementById('sheetsLoginUrl');
+        var pwInput = document.getElementById('sheetsLoginPass');
+        var errEl = document.getElementById('sheetsLoginError');
+        var submitBtn = document.getElementById('sheetsLoginSubmitBtn');
+        if (urlInput) {
+          var settingsUrl = document.getElementById('sheetsUrlInput');
+          urlInput.value = (cur && cur.webAppUrl) || (settingsUrl ? settingsUrl.value.trim() : '');
+        }
+        if (pwInput) pwInput.value = '';
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Đăng nhập đồng bộ';
+        }
+        if (errEl) {
+          if (reason) {
+            errEl.textContent = String(reason);
+            errEl.classList.add('show');
+          } else {
+            errEl.textContent = '';
+            errEl.classList.remove('show');
+          }
+        }
+        openModalById('sheetsLoginModal');
+      };
+
+      window.__onSheetsLoginResult = function (ok, message) {
+        var pwInput = document.getElementById('sheetsLoginPass');
+        var errEl = document.getElementById('sheetsLoginError');
+        var submitBtn = document.getElementById('sheetsLoginSubmitBtn');
+        if (pwInput) pwInput.value = ''; // Xóa sạch mật khẩu ngay sau khi phản hồi
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Đăng nhập đồng bộ';
+        }
+        if (ok) {
+          if (errEl) {
+            errEl.textContent = '';
+            errEl.classList.remove('show');
+          }
+          closeModalById('sheetsLoginModal');
+          openModalById('accountModal');
+        } else if (errEl) {
+          errEl.textContent = String(message || 'Đăng nhập thất bại.');
+          errEl.classList.add('show');
+        }
+      };
+
       window.__setCloudStatus = function (code, label, email) {
         currentCloudStatusCode = String(code || '');
         if (typeof email === 'string' && email) cloudUserEmail = email;
+        // Chỉ ghi đè pill nếu chưa đăng nhập Google Sheets sync (tránh che trạng thái sync online)
+        var s = syncService.getState();
+        if (s && (s.isLoggedIn || s.status === 'syncing' || s.status === 'queued' || s.status === 'unauthorized')) {
+          return;
+        }
         var pill = document.getElementById('cloudStatusBtn');
         var textEl = document.getElementById('cloudStatusText');
         if (pill && textEl) {
@@ -2236,8 +3038,8 @@
           if (code === 'synced' || code === 'migrated') pill.classList.add('is-synced');
           else if (code === 'syncing' || code === 'loading') pill.classList.add('is-syncing');
           else if (code === 'error') pill.classList.add('is-error');
-          textEl.textContent = code === 'migrated' ? 'Đã lưu DB' : String(label || 'Đang lưu...');
-          pill.title = cloudUserEmail ? ('Tài khoản: ' + cloudUserEmail) : 'Trạng thái cơ sở dữ liệu';
+          textEl.textContent = code === 'migrated' ? 'Đã lưu DB' : 'Offline • Sync';
+          pill.title = 'Dữ liệu đang lưu offline • Bấm để bật đồng bộ Google Sheets';
         }
         if (code === 'migrated') {
           showToast('Đã chuyển dữ liệu cũ vào cơ sở dữ liệu SQLite');
@@ -2301,7 +3103,7 @@
               ? (typeof p.activeDate === 'string' && p.activeDate ? p.activeDate : getTodayIso())
               : (prevActiveDate || getTodayIso()),
             sessions: (p.sessions && typeof p.sessions === 'object') ? p.sessions : {},
-            customerBank: Array.isArray(p.customerBank) ? p.customerBank : []
+            customerBank: dedupeCustomerBank(Array.isArray(p.customerBank) ? p.customerBank : [])
           };
           localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(state));
           render();
@@ -2534,9 +3336,19 @@
         document.getElementById('confirmModal').classList.add('open');
       }
 
+      function openModalById(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
       function closeModalById(id) {
-        document.getElementById(id).classList.remove('open');
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('open');
         if (id === 'confirmModal') pendingConfirmAction = null;
+        if (id === 'sheetsLoginModal') {
+          var pw = document.getElementById('sheetsLoginPass');
+          if (pw) pw.value = '';
+        }
       }
 
       function isViewingPastDate() {
@@ -2558,7 +3370,7 @@
       }
 
       window.__handleAndroidBack = function () {
-        var modalIds = ['accountModal', 'confirmModal', 'copyModal', 'editCustomerModal', 'bulkModal', 'historyModal'];
+        var modalIds = ['sheetsLoginModal', 'accountModal', 'confirmModal', 'copyModal', 'editCustomerModal', 'bulkModal', 'historyModal'];
         for (var i = 0; i < modalIds.length; i++) {
           if (document.getElementById(modalIds[i]).classList.contains('open')) {
             closeModalById(modalIds[i]);
@@ -2785,6 +3597,15 @@
             isNew: false
           };
           msg = 'Đã chọn ' + existingBank.name + ' từ Kho vào trận';
+        } else if (existingBank && existingBank.archived) {
+          draftItem = {
+            key: key,
+            playerId: '',
+            name: existingBank.name,
+            type: existingBank.type,
+            isNew: false
+          };
+          msg = 'Tên "' + existingBank.name + '" đã tồn tại trong danh sách — đã chọn lại khách này';
         } else {
           draftItem = {
             key: key,
@@ -3104,12 +3925,22 @@
           statusEl.textContent = '';
         }
 
+        var errEl = document.getElementById('editCustError');
+        if (errEl) { errEl.textContent = ''; errEl.classList.remove('show'); }
+
         document.getElementById('editCustomerModal').classList.add('open');
       }
 
       function saveEditCustomer() {
-        var clean = normalizeName(document.getElementById('editCustName').value);
-        if (!clean) { showToast('Tên không được để trống'); return; }
+        var nameInput = document.getElementById('editCustName');
+        var errEl = document.getElementById('editCustError');
+        var clean = normalizeName(nameInput.value);
+        if (!clean) {
+          if (errEl) { errEl.textContent = 'Tên khách hàng không được để trống.'; errEl.classList.add('show'); }
+          showToast('Tên không được để trống');
+          nameInput.focus();
+          return;
+        }
         var phone = document.getElementById('editCustPhone').value.trim();
         var note = document.getElementById('editCustNote').value.trim();
         var nextType = ui.editCustType === 'monthly' ? 'monthly' : 'guest';
@@ -3119,6 +3950,25 @@
         var sessionPlayer = session.players.find(function (p) {
           return (ui.editCustPlayerId && p.id === ui.editCustPlayerId) || nameKey(p.name) === origKey;
         });
+
+        var dupInBank = state.customerBank.find(function (c) {
+          return nameKey(c.name) === newKey && c.id !== ui.editCustId;
+        });
+        var dupInSession = session.players.find(function (p) {
+          var isSameEditing = (ui.editCustPlayerId && p.id === ui.editCustPlayerId) ||
+            (sessionPlayer && p.id === sessionPlayer.id) ||
+            nameKey(p.name) === origKey;
+          return !isSameEditing && nameKey(p.name) === newKey;
+        });
+        if (dupInBank || dupInSession) {
+          var dupName = dupInBank ? dupInBank.name : dupInSession.name;
+          var dupMsg = 'Tên "' + dupName + '" đã tồn tại, không được phép tạo trùng.';
+          if (errEl) { errEl.textContent = dupMsg; errEl.classList.add('show'); }
+          showToast(dupMsg);
+          nameInput.focus();
+          return;
+        }
+        if (errEl) { errEl.textContent = ''; errEl.classList.remove('show'); }
 
         var affectsPastSession = Boolean(
           isViewingPastDate() && sessionPlayer &&
@@ -3202,17 +4052,67 @@
       }
 
       function saveBulkCustomers() {
-        var raw = document.getElementById('bulkNamesInput').value;
+        var input = document.getElementById('bulkNamesInput');
+        var errEl = document.getElementById('bulkError');
+        var raw = input.value;
         var parts = raw.split(/[\n,;]+/).map(normalizeName).filter(Boolean);
-        if (parts.length === 0) { showToast('Vui lòng nhập ít nhất 1 tên'); return; }
-        parts.forEach(function (nm) {
-          upsertCustomerRecord(state.customerBank, nm, ui.bulkType, '', '', false);
+        if (parts.length === 0) {
+          if (errEl) { errEl.textContent = 'Vui lòng nhập ít nhất 1 tên khách hàng.'; errEl.classList.add('show'); }
+          showToast('Vui lòng nhập ít nhất 1 tên');
+          input.focus();
+          return;
+        }
+
+        var existingKeys = {};
+        state.customerBank.forEach(function (c) {
+          existingKeys[nameKey(c.name)] = c.name;
         });
+        var seenInBatch = {};
+        var addedCount = 0;
+        var duplicateNames = [];
+
+        parts.forEach(function (nm) {
+          var key = nameKey(nm);
+          if (existingKeys.hasOwnProperty(key) || seenInBatch.hasOwnProperty(key)) {
+            duplicateNames.push(nm);
+            return;
+          }
+          seenInBatch[key] = true;
+          existingKeys[key] = nm;
+          var now = Date.now();
+          state.customerBank.unshift({
+            id: uid('c'),
+            name: nm,
+            type: ui.bulkType === 'monthly' ? 'monthly' : 'guest',
+            phone: '',
+            note: '',
+            archived: false,
+            createdAt: now - addedCount,
+            updatedAt: now
+          });
+          addedCount += 1;
+        });
+
+        if (addedCount === 0) {
+          var allDupMsg = 'Không thể tạo trùng — tên đã tồn tại: ' + duplicateNames.slice(0, 5).join(', ') +
+            (duplicateNames.length > 5 ? ' (+' + (duplicateNames.length - 5) + ')' : '');
+          if (errEl) { errEl.textContent = allDupMsg; errEl.classList.add('show'); }
+          showToast(allDupMsg);
+          input.focus();
+          return;
+        }
+
+        if (errEl) { errEl.textContent = ''; errEl.classList.remove('show'); }
         saveState();
-        document.getElementById('bulkNamesInput').value = '';
+        input.value = '';
         closeModalById('bulkModal');
         render();
-        showToast('Đã lưu ' + parts.length + ' khách ' + (ui.bulkType === 'monthly' ? 'đóng tháng' : 'vãng lai'));
+        var typeLabel = ui.bulkType === 'monthly' ? 'đóng tháng' : 'vãng lai';
+        if (duplicateNames.length > 0) {
+          showToast('Đã thêm ' + addedCount + ' khách ' + typeLabel + ' • Bỏ qua ' + duplicateNames.length + ' tên trùng');
+        } else {
+          showToast('Đã thêm ' + addedCount + ' khách ' + typeLabel);
+        }
       }
 
       // Copy Summary
@@ -3955,7 +4855,11 @@
         });
 
         // Bulk Add Modal
-        document.getElementById('openBulkAddBtn').addEventListener('click', function () { document.getElementById('bulkModal').classList.add('open'); });
+        document.getElementById('openBulkAddBtn').addEventListener('click', function () {
+          var bulkErr = document.getElementById('bulkError');
+          if (bulkErr) { bulkErr.textContent = ''; bulkErr.classList.remove('show'); }
+          document.getElementById('bulkModal').classList.add('open');
+        });
         document.querySelectorAll('[data-bulk-type]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             ui.bulkType = btn.getAttribute('data-bulk-type');
@@ -4024,20 +4928,148 @@
           }
         });
 
-        // Firebase RTDB & backup actions
+        // Google Sheets Sync & backup actions
+        function openSyncSettingsModal() {
+          syncService.refreshState();
+          var input = document.getElementById('rtdbUrlInput');
+          if (input && currentRtdbUrl) input.value = currentRtdbUrl;
+          openModalById('accountModal');
+        }
         var cloudBtn = document.getElementById('cloudStatusBtn');
         if (cloudBtn) {
-          cloudBtn.addEventListener('click', function () {
-            if (currentRtdbUrl && currentCloudStatusCode === 'error') {
-              if (window.AndroidBridge && typeof window.AndroidBridge.retryCloudSync === 'function') {
-                window.AndroidBridge.retryCloudSync();
-              }
+          cloudBtn.addEventListener('click', openSyncSettingsModal);
+        }
+        var syncStrip = document.getElementById('syncStrip');
+        if (syncStrip) {
+          syncStrip.addEventListener('click', openSyncSettingsModal);
+          syncStrip.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openSyncSettingsModal();
             }
-            var input = document.getElementById('rtdbUrlInput');
-            if (input && currentRtdbUrl) input.value = currentRtdbUrl;
-            openModalById('accountModal');
           });
         }
+        var syncStripActionBtn = document.getElementById('syncStripActionBtn');
+        if (syncStripActionBtn) {
+          syncStripActionBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var st = syncService.getState();
+            if (st && st.status === 'unauthorized') {
+              window.__openSheetsLoginModal('');
+            } else if (!st || !st.isLoggedIn || st.status === 'syncing') {
+              openSyncSettingsModal();
+            } else {
+              syncService.syncNow();
+            }
+          });
+        }
+        var sheetsOpenLoginBtn = document.getElementById('sheetsOpenLoginBtn');
+        if (sheetsOpenLoginBtn) {
+          sheetsOpenLoginBtn.addEventListener('click', function () {
+            closeModalById('accountModal');
+            window.__openSheetsLoginModal('');
+          });
+        }
+        var sheetsSaveUrlBtn = document.getElementById('sheetsSaveUrlBtn');
+        if (sheetsSaveUrlBtn) {
+          sheetsSaveUrlBtn.addEventListener('click', function () {
+            var input = document.getElementById('sheetsUrlInput');
+            syncService.saveUrl(input ? input.value.trim() : '');
+          });
+        }
+        var sheetsSyncNowBtn = document.getElementById('sheetsSyncNowBtn');
+        if (sheetsSyncNowBtn) {
+          sheetsSyncNowBtn.addEventListener('click', function () {
+            syncService.syncNow();
+          });
+        }
+        var sheetsPullBtn = document.getElementById('sheetsPullBtn');
+        if (sheetsPullBtn) {
+          sheetsPullBtn.addEventListener('click', function () {
+            openConfirm(
+              'Tải dữ liệu từ Google Sheets',
+              'Ứng dụng sẽ hợp nhất dữ liệu theo ID và thời gian cập nhật (bản mới hơn được giữ lại). Tiếp tục?',
+              'Tải về',
+              false,
+              function () { syncService.pull(); }
+            );
+          });
+        }
+        var sheetsPushBtn = document.getElementById('sheetsPushBtn');
+        if (sheetsPushBtn) {
+          sheetsPushBtn.addEventListener('click', function () {
+            openConfirm(
+              'Đẩy toàn bộ lên Google Sheets',
+              'Trạng thái hiện tại trên máy sẽ được đồng bộ ghi đè lên Google Sheets. Bạn muốn tiếp tục?',
+              'Đẩy lên',
+              false,
+              function () { syncService.push(true); }
+            );
+          });
+        }
+        var sheetsLogoutBtn = document.getElementById('sheetsLogoutBtn');
+        if (sheetsLogoutBtn) {
+          sheetsLogoutBtn.addEventListener('click', function () {
+            openConfirm(
+              'Đăng xuất đồng bộ',
+              'Session token trên máy sẽ bị xóa và thu hồi. Dữ liệu offline vẫn an toàn trên thiết bị.',
+              'Đăng xuất',
+              true,
+              function () { syncService.logout(); }
+            );
+          });
+        }
+        var sheetsLoginCloseBtn = document.getElementById('sheetsLoginCloseBtn');
+        if (sheetsLoginCloseBtn) {
+          sheetsLoginCloseBtn.addEventListener('click', function () { closeModalById('sheetsLoginModal'); });
+        }
+        var sheetsLoginCancelBtn = document.getElementById('sheetsLoginCancelBtn');
+        if (sheetsLoginCancelBtn) {
+          sheetsLoginCancelBtn.addEventListener('click', function () { closeModalById('sheetsLoginModal'); });
+        }
+        var sheetsTogglePwBtn = document.getElementById('sheetsTogglePwBtn');
+        if (sheetsTogglePwBtn) {
+          sheetsTogglePwBtn.addEventListener('click', function () {
+            var pw = document.getElementById('sheetsLoginPass');
+            if (!pw) return;
+            var isHidden = pw.type === 'password';
+            pw.type = isHidden ? 'text' : 'password';
+            sheetsTogglePwBtn.textContent = isHidden ? 'Ẩn' : 'Hiện';
+          });
+        }
+        var sheetsLoginForm = document.getElementById('sheetsLoginForm');
+        if (sheetsLoginForm) {
+          sheetsLoginForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var urlEl = document.getElementById('sheetsLoginUrl');
+            var userEl = document.getElementById('sheetsLoginUser');
+            var passEl = document.getElementById('sheetsLoginPass');
+            var errEl = document.getElementById('sheetsLoginError');
+            var submitBtn = document.getElementById('sheetsLoginSubmitBtn');
+            var urlVal = urlEl ? urlEl.value.trim() : '';
+            var userVal = userEl ? userEl.value.trim() : '';
+            var passVal = passEl ? passEl.value : '';
+            if (!urlVal || !userVal || !passVal) {
+              if (errEl) {
+                errEl.textContent = 'Vui lòng nhập đầy đủ Web App URL, tên đăng nhập và mật khẩu.';
+                errEl.classList.add('show');
+              }
+              return;
+            }
+            if (errEl) {
+              errEl.textContent = '';
+              errEl.classList.remove('show');
+            }
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.textContent = 'Đang xác thực...';
+            }
+            if (passEl) passEl.value = ''; // Xóa khỏi DOM ngay khi gửi
+            syncService.login(urlVal, userVal, passVal);
+          });
+        }
+
+        // Optional legacy Firebase RTDB actions
         var rtdbConnectBtn = document.getElementById('rtdbConnectBtn');
         if (rtdbConnectBtn) {
           rtdbConnectBtn.addEventListener('click', function () {
@@ -4059,6 +5091,7 @@
               'Tải dữ liệu từ Firebase',
               'Dữ liệu trên máy sẽ được cập nhật theo bản mới nhất trên Firebase. Bạn muốn tiếp tục?',
               'Tải về',
+              false,
               function () {
                 if (window.AndroidBridge && typeof window.AndroidBridge.pullFromRtdb === 'function') {
                   window.AndroidBridge.pullFromRtdb();
@@ -4082,6 +5115,7 @@
               'Ngắt kết nối Firebase',
               'Ứng dụng sẽ ngừng đồng bộ online và tiếp tục lưu bình thường trên máy. Bạn chắc chắn?',
               'Ngắt kết nối',
+              true,
               function () {
                 if (window.AndroidBridge && typeof window.AndroidBridge.disconnectRtdb === 'function') {
                   window.AndroidBridge.disconnectRtdb();
@@ -4109,8 +5143,9 @@
             closeModalById('accountModal');
             openConfirm(
               'Khôi phục từ file JSON',
-              'Dữ liệu hiện tại của tài khoản này sẽ được thay bằng dữ liệu trong file sao lưu. Bạn chắc chắn muốn tiếp tục?',
+              'Dữ liệu hiện tại trên máy sẽ được thay bằng dữ liệu trong file sao lưu. Bạn chắc chắn muốn tiếp tục?',
               'Chọn file',
+              false,
               function () {
                 if (window.AndroidBridge && typeof window.AndroidBridge.importBackup === 'function') {
                   window.AndroidBridge.importBackup();
@@ -4143,7 +5178,7 @@
           });
         });
 
-        ['confirmModal', 'historyModal', 'bulkModal', 'editCustomerModal', 'copyModal', 'accountModal'].forEach(function (id) {
+        ['confirmModal', 'historyModal', 'bulkModal', 'editCustomerModal', 'copyModal', 'accountModal', 'sheetsLoginModal'].forEach(function (id) {
           document.getElementById(id).addEventListener('click', function (e) {
             if (e.target === e.currentTarget) closeModalById(id);
           });
@@ -4152,10 +5187,14 @@
 
       bindEvents();
       render();
+      applySyncStateToUI(syncService.getState());
+      syncService.refreshState();
       if (window.AndroidBridge && typeof window.AndroidBridge.notifyWebReady === 'function') {
         try {
           window.AndroidBridge.notifyWebReady(JSON.stringify(state));
         } catch (e) {}
+      } else {
+        syncService.syncNow();
       }
     })();
   </script>

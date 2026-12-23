@@ -172,9 +172,9 @@
       flex-shrink: 0;
     }
 
-    /* Prominent Sync Status Strip inside Header */
+    /* Sync Status Strip inside Header (hidden when healthy; shown only on error/queued/unauthorized) */
     .sync-strip {
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
@@ -186,6 +186,7 @@
       cursor: pointer;
       min-height: 44px;
     }
+    .sync-strip.show { display: flex; }
     .sync-strip:active { transform: scale(0.99); }
     .sync-strip.is-synced { background: rgba(16, 185, 129, 0.22); border-color: rgba(167, 243, 208, 0.5); }
     .sync-strip.is-syncing,
@@ -273,6 +274,38 @@
 
     .btn-header:hover { background: rgba(255, 255, 255, 0.26); }
     .btn-header:active { transform: scale(0.97); }
+
+    .btn-header-icon {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 11px;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .sync-icon-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #CBD5E1;
+      border: 1.5px solid var(--primary-dark);
+    }
+    .btn-header-icon.is-synced .sync-icon-dot { background: #34D399; }
+    .btn-header-icon.is-syncing .sync-icon-dot { background: #FBBF24; }
+    .btn-header-icon.is-error .sync-icon-dot { background: #FCA5A5; }
+    .btn-header-icon.is-syncing svg {
+      animation: headerSyncSpin 1.1s linear infinite;
+    }
+    @keyframes headerSyncSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
 
     .kpi-grid {
       display: grid;
@@ -1360,6 +1393,320 @@
 
     .nav-badge.warn { background: var(--amber); }
 
+    /* Floating Save Match Bar (shown when full squad selected) */
+    .floating-save-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(74px + var(--safe-bottom));
+      max-width: 620px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 32px rgba(10, 38, 30, 0.24);
+      z-index: 60;
+      transform: translateY(150%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+
+    .floating-save-bar.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .floating-save-bar.is-duplicate {
+      border-color: var(--amber);
+      background: #FFFDF7;
+    }
+
+    .floating-save-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .floating-save-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .floating-save-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .floating-save-bar.is-duplicate .floating-save-label {
+      color: var(--amber);
+    }
+
+    .floating-save-names {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .floating-clear-btn {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .floating-save-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .floating-shuttle-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .floating-step-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 9px;
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .floating-step-btn.plus {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .floating-shuttle-val {
+      min-width: 44px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .floating-save-btn {
+      flex: 1;
+      min-height: 44px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 108, 82, 0.25);
+    }
+
+    .floating-save-btn:active {
+      transform: scale(0.98);
+    }
+
+    .floating-save-bar.is-duplicate .floating-save-btn {
+      background: var(--amber);
+      box-shadow: 0 4px 12px rgba(183, 110, 0, 0.25);
+    }
+
+    body.floating-save-open {
+      padding-bottom: calc(210px + var(--safe-bottom));
+    }
+
+    body.floating-save-open .toast,
+    body.floating-group-open .toast {
+      bottom: calc(204px + var(--safe-bottom));
+    }
+
+    body.floating-group-open {
+      padding-bottom: calc(210px + var(--safe-bottom));
+    }
+
+    .summary-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn-select-toggle {
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.77rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-select-toggle.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .summary-select-toolbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--primary-soft);
+      border: 1px dashed var(--primary-border);
+      border-radius: 11px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .summary-select-toolbar.show { display: flex; }
+    .summary-select-hint {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .summary-select-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sum-check-box {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 7px;
+      border: 2px solid #94A3B8;
+      background: #FFFFFF;
+      color: transparent;
+      font-size: 0.85rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.12s ease;
+    }
+    .sum-check-box.checked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .bill-card.is-selectable,
+    .summary-table tbody tr.is-selectable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .bill-card.is-selected {
+      border: 2px solid var(--primary) !important;
+      background: #F0FDF8 !important;
+      box-shadow: 0 4px 12px rgba(0, 108, 82, 0.12);
+    }
+    .summary-table tbody tr.is-selected td {
+      background: #ECFAF4 !important;
+    }
+    .bill-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .sum-table-name-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .floating-group-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .floating-group-copy-btn {
+      min-height: 44px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .floating-group-copy-btn:active { transform: scale(0.97); }
+    .floating-group-total {
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+      font-weight: 900;
+    }
+    .floating-save-bar.is-unpay .floating-save-btn {
+      background: #475569;
+      box-shadow: 0 4px 12px rgba(71, 85, 105, 0.25);
+    }
+    .floating-save-bar.is-unpay {
+      border-color: #64748B;
+    }
+
+    .match-item.match-highlight {
+      outline: 2.5px solid var(--amber);
+      box-shadow: 0 0 0 6px rgba(217, 130, 0, 0.16);
+      transition: outline-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1435,6 +1782,11 @@
       body { padding-bottom: 32px; }
       .bottom-nav { display: none; }
       .toast { bottom: 24px; }
+      .floating-save-bar { bottom: 20px; }
+      body.floating-save-open,
+      body.floating-group-open { padding-bottom: 160px; }
+      body.floating-save-open .toast,
+      body.floating-group-open .toast { bottom: 148px; }
       .workspace {
         display: grid;
         grid-template-columns: 1.25fr 1fr;
@@ -1756,34 +2108,37 @@
             <div class="brand-date">
               <span id="todayDateLabel">Hôm nay</span>
               <span class="past-badge" id="pastDayBadge" style="display:none;">Đang xem ngày cũ</span>
-              <button type="button" class="cloud-pill show" id="cloudStatusBtn" title="Trạng thái đồng bộ Google Sheets">
-                <span class="cloud-dot" aria-hidden="true"></span>
-                <span id="cloudStatusText">Auto Sync</span>
-              </button>
             </div>
           </div>
         </div>
         <div class="header-actions">
-          <button type="button" class="btn-header" id="openHistoryBtn" title="Lịch sử &amp; lọc theo ngày">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="btn-header btn-header-icon is-synced" id="cloudStatusBtn" title="Đồng bộ Google Sheets" aria-label="Đồng bộ Google Sheets">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+              <path d="M16 16h5v5"/>
+            </svg>
+            <span class="sync-icon-dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn-header btn-header-icon" id="openHistoryBtn" title="Lịch sử &amp; lọc theo ngày" aria-label="Lịch sử và lọc theo ngày">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="18" rx="2"/>
               <line x1="16" y1="2" x2="16" y2="6"/>
               <line x1="8" y1="2" x2="8" y2="6"/>
               <line x1="3" y1="10" x2="21" y2="10"/>
             </svg>
-            <span>Lịch sử</span>
           </button>
-          <button type="button" class="btn-header" id="headerCopyBtn" title="Copy tổng kết gửi Zalo/Messenger">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="btn-header btn-header-icon" id="headerCopyBtn" title="Copy tổng kết gửi Zalo/Messenger" aria-label="Copy tổng kết gửi Zalo hoặc Messenger">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="9" y="9" width="13" height="13" rx="2"/>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
             </svg>
-            <span>Copy</span>
           </button>
         </div>
       </div>
 
-      <!-- Always-visible Google Sheets Sync Status Strip -->
+      <!-- Google Sheets Sync Status Strip (only shown when sync needs attention) -->
       <div class="sync-strip is-synced" id="syncStrip" role="button" tabindex="0" aria-label="Mở cài đặt đồng bộ Google Sheets">
         <div class="sync-strip-left">
           <span class="sync-strip-dot" aria-hidden="true"></span>
@@ -1946,36 +2301,21 @@
               <button type="button" class="btn btn-outline btn-xs" id="openBulkAddBtn" title="Mở ô dán danh sách nhiều dòng">+ Nhiều dòng</button>
             </div>
             <div class="inline-add-row">
-              <input type="text" class="text-input" id="quickNameInput" placeholder="1 tên hoặc nhiều tên cách bằng dấu phẩy..." autocomplete="off" style="min-height:44px;font-size:0.89rem;" />
+              <input type="text" class="text-input" id="quickNameInput" placeholder="1 tên hoặc nhiều tên cách bằng dấu phẩy..." autocomplete="off" style="min-height:44px;font-size:0.89rem;min-width:0;" />
+              <button type="button" class="voice-btn" id="quickVoiceBtn" style="width:44px;height:44px;" title="Nói tên người chơi mới" aria-label="Nhập tên người chơi mới bằng giọng nói">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="2" width="6" height="12" rx="3"/>
+                  <path d="M5 10a7 7 0 0 0 14 0"/>
+                  <line x1="12" y1="17" x2="12" y2="21"/>
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+                </svg>
+              </button>
               <button type="button" class="type-pill-toggle guest" id="quickTypeToggleBtn" title="Chạm để đổi Vãng lai / Đóng tháng">Vãng lai</button>
               <button type="submit" class="btn btn-primary btn-sm" id="quickAddBtn" style="min-height:44px;">+ Thêm</button>
             </div>
+            <div class="voice-status" id="quickVoiceStatus">● Đang lắng nghe tên người chơi mới...</div>
             <div style="font-size:0.74rem;font-weight:600;color:var(--amber);margin-top:5px;" id="quickTypeFeeHint">+20.000đ tiền sân</div>
           </form>
-
-          <div class="shuttle-row">
-            <div>
-              <div style="font-weight:700;font-size:0.88rem;">Số trái cầu ban đầu</div>
-              <div style="font-size:0.75rem;color:var(--text-muted);" id="shuttleUnitHint">32.000đ / trái (tăng thêm được sau khi lưu)</div>
-            </div>
-            <div class="stepper">
-              <button type="button" class="step-btn" id="shuttleMinusBtn" aria-label="Giảm số trái cầu">−</button>
-              <input type="number" class="step-input num" id="shuttleCountInput" min="1" max="50" step="1" value="1" inputmode="numeric" aria-label="Số trái cầu" />
-              <button type="button" class="step-btn" id="shuttlePlusBtn" aria-label="Tăng số trái cầu">+</button>
-            </div>
-          </div>
-
-          <div class="preview-box num">
-            <span id="previewFormula">1 trái × 32.000đ = 32.000đ</span>
-            <span class="preview-highlight" id="previewShare">8.000đ / người</span>
-          </div>
-
-          <button type="button" class="btn btn-primary btn-block" id="saveMatchBtn" disabled>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            Lưu trận đấu
-          </button>
         </div>
 
         <div class="card">
@@ -2018,7 +2358,10 @@
               </svg>
               Tổng kết ngày <span id="summaryDateInline"></span>
             </h2>
-            <span class="badge-count num" id="unpaidCountBadge">0 chưa thu</span>
+            <div class="summary-header-right">
+              <button type="button" class="btn-select-toggle" id="summarySelectAllUnpaidBtn" title="Chọn tất cả người chưa thu">Chọn chưa thu</button>
+              <span class="badge-count num" id="unpaidCountBadge">0 chưa thu</span>
+            </div>
           </div>
 
           <div class="summary-stats" id="summaryStats" role="group" aria-label="Lọc tổng kết theo số tiền">
@@ -2090,6 +2433,46 @@
       <span class="nav-badge warn num" id="navUnpaidBadge" style="display:none">0</span>
     </button>
   </nav>
+
+  <!-- Floating Save Match Bar (auto appears when squad is full) -->
+  <div class="floating-save-bar" id="floatingSaveBar" role="region" aria-label="Lưu nhanh trận đấu">
+    <div class="floating-save-top">
+      <div class="floating-save-info">
+        <div class="floating-save-label" id="floatingSaveLabel">● Đã đủ 4/4 người</div>
+        <div class="floating-save-names" id="floatingSaveNames"></div>
+      </div>
+      <button type="button" class="floating-clear-btn" id="floatingClearBtn" title="Bỏ chọn tất cả" aria-label="Bỏ chọn tất cả người chơi">×</button>
+    </div>
+    <div class="floating-save-actions">
+      <div class="floating-shuttle-stepper" aria-label="Chỉnh số trái cầu">
+        <button type="button" class="floating-step-btn" id="floatingShuttleMinus" aria-label="Giảm cầu">−</button>
+        <span class="floating-shuttle-val num" id="floatingShuttleVal">1 cầu</span>
+        <button type="button" class="floating-step-btn plus" id="floatingShuttlePlus" aria-label="Tăng cầu">+</button>
+      </div>
+      <button type="button" class="floating-save-btn" id="floatingSaveBtn">Lưu trận đấu</button>
+    </div>
+  </div>
+
+  <!-- Floating Group Payment Bar (multi-select checkout in Summary) -->
+  <div class="floating-save-bar" id="floatingGroupPayBar" role="region" aria-label="Thu tiền gộp nhiều người">
+    <div class="floating-save-top">
+      <div class="floating-save-info">
+        <div class="floating-save-label" id="groupPayLabel">● Đã chọn 0 người • <span class="floating-group-total num" id="groupPayTotal">0đ</span></div>
+        <div class="floating-save-names" id="groupPayNames"></div>
+      </div>
+      <button type="button" class="floating-clear-btn" id="groupPayClearBtn" title="Bỏ chọn nhóm" aria-label="Bỏ chọn nhóm">×</button>
+    </div>
+    <div class="floating-group-actions">
+      <button type="button" class="floating-group-copy-btn" id="groupPayCopyBtn" title="Copy hóa đơn nhóm gửi Zalo/Messenger">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        Copy bill
+      </button>
+      <button type="button" class="floating-save-btn" id="groupPayConfirmBtn">✓ Thu gộp</button>
+    </div>
+  </div>
 
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2618,6 +3001,7 @@
         var lastSyncedAt = 0;
         var pendingQueue = [];
         var autoPushTimer = null;
+        var localMutationSeq = 0;
         var currentState = {
           status: DIRECT_SYNC_ENABLED ? 'synced' : 'logged_out',
           statusLabel: DIRECT_SYNC_ENABLED ? 'Đã bật tự động đồng bộ' : 'Chưa đăng nhập sync',
@@ -2897,7 +3281,8 @@
             emitLocalState({ message: 'Vui lòng cấu hình Web App URL để đồng bộ.', isError: true });
             return;
           }
-          emitLocalState({ status: 'syncing', statusLabel: 'Đang đồng bộ...' });
+          var startSeq = localMutationSeq;
+          emitLocalState({ status: 'syncing', statusLabel: 'Đang đồng bộ nền...' });
           var payload = {
             action: 'push',
             replaceAll: Boolean(replaceAll),
@@ -2913,12 +3298,14 @@
                 var cleanRemote = stripTombstonedFromRemote(resp.data);
                 deletedCustomers = {};
                 deletedSessions = {};
-                if (!replaceAll) {
+                if (!replaceAll && localMutationSeq === startSeq) {
                   window.__applyCloudState(JSON.stringify(cleanRemote), false);
                   lastKnownSnapshot = JSON.parse(JSON.stringify(state));
                 }
               }
-              emitLocalState({ message: 'Đã đồng bộ lên Google Sheets.' });
+              if (localMutationSeq === startSeq) {
+                emitLocalState({ message: 'Đã đồng bộ lên Google Sheets.' });
+              }
             })
             .catch(function (err) {
               pendingQueue = [Date.now()];
@@ -2931,12 +3318,13 @@
         }
 
         function queueAutoPush(serialized) {
+          localMutationSeq += 1;
           try {
             recordWebDeletions(serialized ? JSON.parse(serialized) : state);
           } catch (e) {}
           if (!canSync()) return;
           clearTimeout(autoPushTimer);
-          autoPushTimer = setTimeout(function () { push(false); }, 1200);
+          autoPushTimer = setTimeout(function () { push(false); }, 1600);
         }
 
         function refreshState() {
@@ -2995,30 +3383,32 @@
         var expTxt = syncService.formatExpiryDate(s.expiresAt);
         var hasTokenSession = Number(s.expiresAt || 0) > 0;
 
-        if (pill && textEl) {
-          pill.classList.add('show');
+        if (pill) {
           pill.classList.remove('is-synced', 'is-syncing', 'is-error');
+          var pillLabel = 'Đồng bộ Google Sheets';
           if (statusCode === 'synced') {
             pill.classList.add('is-synced');
-            textEl.textContent = timeTxt ? ('Synced ' + timeTxt.split(' ')[0]) : 'Auto Sync';
+            pillLabel = timeTxt ? ('Đã đồng bộ • ' + timeTxt) : 'Tự động đồng bộ Google Sheets';
           } else if (statusCode === 'syncing') {
             pill.classList.add('is-syncing');
-            textEl.textContent = 'Đang đồng bộ...';
+            pillLabel = 'Đang đồng bộ Google Sheets...';
           } else if (statusCode === 'queued') {
             pill.classList.add('is-syncing');
-            textEl.textContent = 'Chờ gửi (' + (s.pendingCount || 1) + ')';
+            pillLabel = 'Chờ gửi (' + (s.pendingCount || 1) + ' thay đổi)';
           } else if (statusCode === 'error' || statusCode === 'unauthorized') {
             pill.classList.add('is-error');
-            textEl.textContent = statusCode === 'unauthorized' ? 'Cần đăng nhập' : 'Lỗi sync';
+            pillLabel = statusCode === 'unauthorized' ? 'Cần đăng nhập đồng bộ' : 'Lỗi đồng bộ Google Sheets';
           } else {
-            textEl.textContent = 'Offline • Sync';
+            pillLabel = 'Offline • Chạm để cài đặt đồng bộ';
           }
-          pill.title = s.isLoggedIn
-            ? ('Google Sheets tự động đồng bộ' + (timeTxt ? (' • ' + timeTxt) : ''))
-            : 'Bấm để cài đặt đồng bộ Google Sheets';
+          if (textEl) textEl.textContent = pillLabel;
+          pill.title = pillLabel;
+          pill.setAttribute('aria-label', pillLabel);
         }
 
         if (strip && stripTitle && stripSub && stripBtn) {
+          var needsAttention = (statusCode === 'error' || statusCode === 'queued' || statusCode === 'unauthorized');
+          strip.classList.toggle('show', needsAttention);
           strip.classList.remove('is-synced', 'is-syncing', 'is-error', 'is-queued', 'is-unauthorized');
           if (statusCode === 'synced' || statusCode === 'syncing' || statusCode === 'error' || statusCode === 'queued' || statusCode === 'unauthorized') {
             strip.classList.add('is-' + statusCode);
@@ -3170,14 +3560,15 @@
         }
         var pill = document.getElementById('cloudStatusBtn');
         var textEl = document.getElementById('cloudStatusText');
-        if (pill && textEl) {
-          pill.classList.add('show');
+        if (pill) {
           pill.classList.remove('is-synced', 'is-syncing', 'is-error');
           if (code === 'synced' || code === 'migrated') pill.classList.add('is-synced');
           else if (code === 'syncing' || code === 'loading') pill.classList.add('is-syncing');
           else if (code === 'error') pill.classList.add('is-error');
-          textEl.textContent = code === 'migrated' ? 'Đã lưu DB' : 'Offline • Sync';
-          pill.title = 'Dữ liệu đang lưu offline • Bấm để bật đồng bộ Google Sheets';
+          var offTitle = code === 'migrated' ? 'Đã lưu cơ sở dữ liệu offline' : 'Dữ liệu đang lưu offline • Chạm để cài đặt đồng bộ';
+          if (textEl) textEl.textContent = code === 'migrated' ? 'Đã lưu DB' : 'Offline • Sync';
+          pill.title = offTitle;
+          pill.setAttribute('aria-label', offTitle);
         }
         if (code === 'migrated') {
           showToast('Đã chuyển dữ liệu cũ vào cơ sở dữ liệu SQLite');
@@ -3293,6 +3684,8 @@
         draftPlayers: [],
         shuttleCount: 1,
         summaryFilter: 'all',
+        summarySelectMode: false,
+        summarySelectedIds: [],
         bulkType: 'monthly',
         editCustId: null,
         editCustPlayerId: '',
@@ -3305,21 +3698,36 @@
       var toastTimer = null;
       var pendingConfirmAction = null;
       var activeWebRecognition = null;
+      var activeVoiceTarget = 'search';
 
       function setVoiceListening(listening) {
-        var btn = document.getElementById('pickerVoiceBtn');
-        var st = document.getElementById('voiceStatus');
-        if (btn) btn.classList.toggle('listening', Boolean(listening));
-        if (st) st.classList.toggle('show', Boolean(listening));
+        var isOn = Boolean(listening);
+        var searchBtn = document.getElementById('pickerVoiceBtn');
+        var quickBtn = document.getElementById('quickVoiceBtn');
+        var searchSt = document.getElementById('voiceStatus');
+        var quickSt = document.getElementById('quickVoiceStatus');
+        if (searchBtn) searchBtn.classList.toggle('listening', isOn && activeVoiceTarget === 'search');
+        if (quickBtn) quickBtn.classList.toggle('listening', isOn && activeVoiceTarget === 'quickAdd');
+        if (searchSt) searchSt.classList.toggle('show', isOn && activeVoiceTarget === 'search');
+        if (quickSt) quickSt.classList.toggle('show', isOn && activeVoiceTarget === 'quickAdd');
       }
 
       function applyVoiceQuery(rawText) {
         var clean = String(rawText || '').replace(/[.,!?;:]+$/g, '').trim();
+        setVoiceListening(false);
+        if (activeVoiceTarget === 'quickAdd') {
+          var qInput = document.getElementById('quickNameInput');
+          if (qInput) {
+            qInput.value = clean;
+            qInput.focus();
+          }
+          if (clean) showToast('Đã nhận tên: ' + clean + ' — bấm + Thêm để lưu');
+          return;
+        }
         ui.pickerSearch = clean;
         ui.pickerFilter = 'all';
         var input = document.getElementById('pickerSearchInput');
         if (input) input.value = clean;
-        setVoiceListening(false);
         renderMatchComposer(getCurrentSession(false));
         if (clean) showToast('Đang lọc tên: ' + clean);
       }
@@ -3335,7 +3743,17 @@
         showToast(msg || 'Không thể nhận diện giọng nói');
       };
 
-      function startVoiceSearch() {
+      function startVoiceSearch(target) {
+        var nextTarget = (target === 'quickAdd') ? 'quickAdd' : 'search';
+        if (activeWebRecognition) {
+          var sameTarget = activeVoiceTarget === nextTarget;
+          try { activeWebRecognition.stop(); } catch (e) {}
+          activeWebRecognition = null;
+          setVoiceListening(false);
+          if (sameTarget) return;
+        }
+        activeVoiceTarget = nextTarget;
+
         // 1. Native Android zero-permission RecognizerIntent bridge
         try {
           if (window.AndroidBridge && typeof window.AndroidBridge.startVoiceSearch === 'function') {
@@ -3348,13 +3766,7 @@
         // 2. Web Speech API fallback for desktop/mobile browsers
         var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) {
-          showToast('Trình duyệt này chưa hỗ trợ tìm bằng giọng nói');
-          return;
-        }
-        if (activeWebRecognition) {
-          try { activeWebRecognition.stop(); } catch (e) {}
-          activeWebRecognition = null;
-          setVoiceListening(false);
+          showToast('Trình duyệt này chưa hỗ trợ nhập bằng giọng nói');
           return;
         }
         try {
@@ -3472,11 +3884,17 @@
         okBtn.className = isDanger ? 'btn btn-danger btn-sm' : 'btn btn-primary btn-sm';
         pendingConfirmAction = onConfirm;
         document.getElementById('confirmModal').classList.add('open');
+        var sConfirm = getCurrentSession(false);
+        updateFloatingSaveBar(sConfirm);
+        updateFloatingGroupPayBar(sConfirm, computeSessionStats(sConfirm));
       }
 
       function openModalById(id) {
         var el = document.getElementById(id);
         if (el) el.classList.add('open');
+        var sOpen = getCurrentSession(false);
+        updateFloatingSaveBar(sOpen);
+        updateFloatingGroupPayBar(sOpen, computeSessionStats(sOpen));
       }
 
       function closeModalById(id) {
@@ -3487,6 +3905,9 @@
           var pw = document.getElementById('sheetsLoginPass');
           if (pw) pw.value = '';
         }
+        var sClose = getCurrentSession(false);
+        updateFloatingSaveBar(sClose);
+        updateFloatingGroupPayBar(sClose, computeSessionStats(sClose));
       }
 
       function isViewingPastDate() {
@@ -3530,6 +3951,8 @@
         ui.pickerEditMode = false;
         ui.shuttleCount = 1;
         ui.summaryFilter = 'all';
+        ui.summarySelectMode = false;
+        ui.summarySelectedIds = [];
         saveState();
         render();
       }
@@ -3875,9 +4298,61 @@
         renderMatchComposer(getCurrentSession(false));
       }
 
+      function findDuplicateMatch(session, drafts) {
+        if (!session || !Array.isArray(session.matches) || !Array.isArray(drafts) || drafts.length === 0) return null;
+        var draftKeys = drafts.map(function (d) { return d.key || nameKey(d.name); }).filter(Boolean).sort();
+        if (draftKeys.length !== drafts.length) return null;
+        var targetSig = draftKeys.join('|');
+        var nameById = {};
+        (session.players || []).forEach(function (p) {
+          nameById[p.id] = nameKey(p.name);
+        });
+        for (var i = session.matches.length - 1; i >= 0; i--) {
+          var m = session.matches[i];
+          var ids = Array.isArray(m.playerIds) ? m.playerIds : [];
+          if (ids.length !== draftKeys.length) continue;
+          var mKeys = ids.map(function (pid) { return nameById[pid] || ''; }).filter(Boolean).sort();
+          if (mKeys.length === draftKeys.length && mKeys.join('|') === targetSig) {
+            return { index: i, match: m };
+          }
+        }
+        return null;
+      }
+
+      function scrollToMatchCard(matchId) {
+        setTimeout(function () {
+          var card = document.querySelector('[data-match-card="' + matchId + '"]');
+          if (!card) return;
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('match-highlight');
+          setTimeout(function () { card.classList.remove('match-highlight'); }, 2200);
+        }, 60);
+      }
+
       function saveMatch() {
         if (ui.draftPlayers.length !== ui.matchMode) {
           showToast('Vui lòng chọn đủ ' + ui.matchMode + ' người chơi');
+          return;
+        }
+        var currentSess = getCurrentSession(false);
+        var dup = findDuplicateMatch(currentSess, ui.draftPlayers);
+        if (dup) {
+          var dupNum = dup.index + 1;
+          var shuttlesToAdd = Math.max(1, parseInt(ui.shuttleCount, 10) || 1);
+          var groupNames = ui.draftPlayers.map(function (d) { return d.name; }).join(', ');
+          openConfirm(
+            'Nhóm này đã có Trận #' + dupNum,
+            'Nhóm ' + groupNames + ' đã tạo Trận #' + dupNum + ' hôm nay (' + dup.match.shuttles + ' trái). Không phát sinh trận mới — bạn chỉ cần cộng thêm ' + shuttlesToAdd + ' trái cầu vào Trận #' + dupNum + '.',
+            '+ Cộng ' + shuttlesToAdd + ' cầu vào Trận #' + dupNum,
+            false,
+            function () {
+              adjustMatchShuttles(dup.match.id, shuttlesToAdd);
+              ui.draftPlayers = [];
+              ui.shuttleCount = 1;
+              renderMatchComposer(getCurrentSession(false));
+              scrollToMatchCard(dup.match.id);
+            }
+          );
           return;
         }
         guardPastDateEdit('lưu trận đấu mới vào ngày cũ', function () {
@@ -4023,8 +4498,12 @@
           if (!target) return;
           target.paid = nextPaid;
           sess.updatedAt = Date.now();
+          // Cập nhật UI tức thì (không đo lại layout picker tiles) để bấm liên tiếp nhiều khách thật nhanh
+          var stats = computeSessionStats(sess);
+          renderSummary(sess, stats);
+          renderCheckedInCard(sess, stats);
+          renderNavBadges(sess, stats);
           saveState();
-          render();
           showToast(target.name + (target.paid ? ' — Đã thu tiền ✓' : ' — Đã chuyển về Chưa thu'));
         });
       }
@@ -4320,6 +4799,100 @@
         });
       }
 
+      function getSelectedSummaryRows(stats) {
+        var idSet = {};
+        (ui.summarySelectedIds || []).forEach(function (id) { idSet[id] = true; });
+        return (stats.rows || []).filter(function (r) { return Boolean(idSet[r.player.id]); });
+      }
+
+      function toggleSummarySelect(playerId) {
+        if (!playerId) return;
+        var idx = ui.summarySelectedIds.indexOf(playerId);
+        if (idx === -1) ui.summarySelectedIds.push(playerId);
+        else ui.summarySelectedIds.splice(idx, 1);
+        var s = getCurrentSession(false);
+        renderSummary(s, computeSessionStats(s));
+      }
+
+      function buildGroupBillText(rows) {
+        var lines = [];
+        var total = 0;
+        var unpaidTotal = 0;
+        lines.push('BILL NHÓM SÂN CẦU (' + formatDisplayDate(state.activeDate) + ')');
+        lines.push('──────────────────');
+        rows.forEach(function (r, idx) {
+          total += r.total;
+          if (!r.player.paid) unpaidTotal += r.total;
+          var parts = [];
+          if (r.courtFee > 0) parts.push('Sân ' + formatVND(r.courtFee));
+          if (r.shuttleFee > 0) parts.push('Cầu ' + formatVND(r.shuttleFee));
+          var detail = parts.length ? (' (' + parts.join(' + ') + ')') : '';
+          var statusTag = r.player.paid ? ' [Đã thu]' : '';
+          lines.push((idx + 1) + '. ' + r.player.name + ': ' + formatVND(r.total) + detail + statusTag);
+        });
+        lines.push('──────────────────');
+        lines.push('TỔNG CỘNG (' + rows.length + ' người): ' + formatVND(total));
+        if (unpaidTotal > 0 && unpaidTotal < total) {
+          lines.push('CÒN CẦN THU: ' + formatVND(unpaidTotal));
+        }
+        return lines.join('\n');
+      }
+
+      function handleCopyGroupBill() {
+        var s = getCurrentSession(false);
+        var rows = getSelectedSummaryRows(computeSessionStats(s));
+        if (rows.length === 0) {
+          showToast('Hãy chọn ít nhất 1 người chơi');
+          return;
+        }
+        var text = buildGroupBillText(rows);
+        copyTextToClipboard(text, function (ok) {
+          var ta = document.getElementById('copyModalTextarea');
+          ta.value = text;
+          if (ok) showToast('Đã copy bill nhóm (' + rows.length + ' người) — dán vào Zalo!');
+          else { document.getElementById('copyModal').classList.add('open'); ta.focus(); ta.select(); }
+        });
+      }
+
+      function handleGroupPayConfirm() {
+        var s = getCurrentSession(false);
+        var st = computeSessionStats(s);
+        var rows = getSelectedSummaryRows(st);
+        if (rows.length === 0) return;
+
+        var unpaidRows = rows.filter(function (r) { return !r.player.paid; });
+        var targetPaid = unpaidRows.length > 0;
+        var affectedRows = targetPaid ? unpaidRows : rows;
+        var amount = affectedRows.reduce(function (acc, r) { return acc + r.total; }, 0);
+        var actionLabel = targetPaid
+          ? ('thu gộp ' + affectedRows.length + ' người (' + formatVND(amount) + ')')
+          : ('chuyển về Chưa thu cho ' + affectedRows.length + ' người');
+
+        guardPastDateEdit(actionLabel, function () {
+          var sess = getCurrentSession(true);
+          var idSet = {};
+          affectedRows.forEach(function (r) { idSet[r.player.id] = true; });
+          sess.players.forEach(function (p) {
+            if (idSet[p.id]) p.paid = targetPaid;
+          });
+          sess.updatedAt = Date.now();
+          ui.summarySelectedIds = [];
+          var nextStats = computeSessionStats(sess);
+          if (nextStats.unpaidCount === 0 && targetPaid) {
+            ui.summarySelectMode = false;
+          }
+          renderSummary(sess, nextStats);
+          renderCheckedInCard(sess, nextStats);
+          renderNavBadges(sess, nextStats);
+          saveState();
+          showToast(
+            targetPaid
+              ? ('Đã thu gộp ' + affectedRows.length + ' người • ' + formatVND(amount) + ' ✓')
+              : ('Đã chuyển ' + affectedRows.length + ' người về Chưa thu')
+          );
+        });
+      }
+
       // History Modal
       function openHistoryModal() {
         renderHistoryModal();
@@ -4401,6 +4974,9 @@
           btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
         });
         document.body.classList.toggle('summary-tab-active', tab === 'summary');
+        var tabSess = getCurrentSession(false);
+        updateFloatingSaveBar(tabSess);
+        updateFloatingGroupPayBar(tabSess, computeSessionStats(tabSess));
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
@@ -4446,7 +5022,6 @@
         if (document.activeElement !== shuttleInput) shuttleInput.value = state.shuttlePrice;
         var guestFeeInput = document.getElementById('guestFeeInput');
         if (document.activeElement !== guestFeeInput) guestFeeInput.value = state.guestFee;
-        document.getElementById('shuttleUnitHint').textContent = formatVND(state.shuttlePrice) + ' / trái (tăng thêm được sau khi lưu)';
 
         var noteInput = document.getElementById('sessionNoteInput');
         if (document.activeElement !== noteInput) noteInput.value = session.note || '';
@@ -4629,13 +5204,42 @@
           fitPickerNames(container);
         }
 
-        var shuttleInput = document.getElementById('shuttleCountInput');
-        if (document.activeElement !== shuttleInput) shuttleInput.value = ui.shuttleCount;
-        var totalCost = Math.round(ui.shuttleCount * state.shuttlePrice);
-        var perPlayer = calcShuttlePerPlayer(totalCost, ui.matchMode);
-        document.getElementById('previewFormula').textContent = buildPreviewFormula(ui.shuttleCount, state.shuttlePrice, totalCost, ui.matchMode, perPlayer);
-        document.getElementById('previewShare').textContent = formatVND(perPlayer) + ' / người';
-        document.getElementById('saveMatchBtn').disabled = selectedCount !== ui.matchMode;
+        updateFloatingSaveBar(session);
+      }
+
+      function updateFloatingSaveBar(session) {
+        var bar = document.getElementById('floatingSaveBar');
+        if (!bar) return;
+        var selectedCount = ui.draftPlayers.length;
+        var editing = Boolean(ui.pickerEditMode);
+        var onMatchesVisible = ui.activeTab === 'matches' || window.innerWidth >= 1024;
+        var anyModalOpen = Boolean(document.querySelector('.modal-backdrop.open'));
+        var groupBarActive = (ui.summarySelectedIds && ui.summarySelectedIds.length > 0) && (ui.activeTab === 'summary' || window.innerWidth >= 1024);
+        var shouldShow = selectedCount === ui.matchMode && !editing && onMatchesVisible && !anyModalOpen && !groupBarActive;
+        bar.classList.toggle('show', shouldShow);
+        document.body.classList.toggle('floating-save-open', shouldShow);
+        if (!shouldShow) return;
+
+        var shuttles = Math.max(1, parseInt(ui.shuttleCount, 10) || 1);
+        var dup = findDuplicateMatch(session, ui.draftPlayers);
+        bar.classList.toggle('is-duplicate', Boolean(dup));
+
+        var labelEl = document.getElementById('floatingSaveLabel');
+        var namesEl = document.getElementById('floatingSaveNames');
+        var valEl = document.getElementById('floatingShuttleVal');
+        var saveBtn = document.getElementById('floatingSaveBtn');
+        if (namesEl) namesEl.textContent = ui.draftPlayers.map(function (d) { return d.name; }).join(' • ');
+        if (valEl) valEl.textContent = shuttles + ' cầu';
+        if (dup) {
+          var dupNum = dup.index + 1;
+          if (labelEl) labelEl.textContent = '⚠ Đã có Trận #' + dupNum + ' hôm nay (' + dup.match.shuttles + ' cầu)';
+          if (saveBtn) saveBtn.textContent = '+ Cộng ' + shuttles + ' cầu (Trận #' + dupNum + ')';
+        } else {
+          var totalCost = Math.round(shuttles * state.shuttlePrice);
+          var perPlayer = calcShuttlePerPlayer(totalCost, ui.matchMode);
+          if (labelEl) labelEl.textContent = '● Đã đủ ' + selectedCount + '/' + ui.matchMode + ' • ' + formatVND(perPlayer) + '/người';
+          if (saveBtn) saveBtn.textContent = '✓ Lưu trận đấu';
+        }
       }
 
       function renderMatchHistory(session) {
@@ -4659,7 +5263,7 @@
             ? ('Khác (' + m.mode + ' người)')
             : (m.mode === 2 ? 'Đánh đơn' : 'Đánh đôi');
           html += (
-            '<div class="match-item">' +
+            '<div class="match-item" data-match-card="' + escapeHtml(m.id) + '">' +
               '<div class="match-top">' +
                 '<div class="match-title-row">' +
                   '<span class="match-num">Trận #' + num + '</span>' +
@@ -4726,12 +5330,63 @@
         }).join('');
       }
 
+      function updateFloatingGroupPayBar(session, stats) {
+        var bar = document.getElementById('floatingGroupPayBar');
+        if (!bar) return;
+        var rows = getSelectedSummaryRows(stats);
+        var onSummaryVisible = ui.activeTab === 'summary' || window.innerWidth >= 1024;
+        var anyModalOpen = Boolean(document.querySelector('.modal-backdrop.open'));
+        var shouldShow = rows.length > 0 && onSummaryVisible && !anyModalOpen;
+        bar.classList.toggle('show', shouldShow);
+        document.body.classList.toggle('floating-group-open', shouldShow);
+        if (!shouldShow) {
+          bar.classList.remove('is-unpay');
+          return;
+        }
+
+        var unpaidRows = rows.filter(function (r) { return !r.player.paid; });
+        var targetPaid = unpaidRows.length > 0;
+        var allTotal = rows.reduce(function (acc, r) { return acc + r.total; }, 0);
+        var unpaidTotal = unpaidRows.reduce(function (acc, r) { return acc + r.total; }, 0);
+        var displayTotal = targetPaid ? unpaidTotal : allTotal;
+
+        bar.classList.toggle('is-unpay', !targetPaid);
+        var labelEl = document.getElementById('groupPayLabel');
+        var namesEl = document.getElementById('groupPayNames');
+        var confirmBtn = document.getElementById('groupPayConfirmBtn');
+        if (labelEl) {
+          labelEl.innerHTML = '● Đã chọn ' + rows.length + ' người • <span class="floating-group-total num">' + escapeHtml(formatVND(displayTotal)) + '</span>';
+        }
+        if (namesEl) {
+          namesEl.textContent = rows.map(function (r) { return r.player.name; }).join(' • ');
+        }
+        if (confirmBtn) {
+          confirmBtn.textContent = targetPaid
+            ? ('✓ Thu gộp (' + unpaidRows.length + ') • ' + formatVND(unpaidTotal))
+            : ('Chuyển chưa thu (' + rows.length + ')');
+        }
+      }
+
       function renderSummary(session, stats) {
         document.getElementById('summaryDateInline').textContent = formatShortDate(state.activeDate);
         document.getElementById('unpaidCountBadge').textContent = stats.unpaidCount + ' chưa thu';
         document.getElementById('sumTotalRevenue').textContent = formatVND(stats.totalRevenue);
         document.getElementById('sumCollected').textContent = formatVND(stats.collected);
         document.getElementById('sumRemaining').textContent = formatVND(stats.remaining);
+
+        // Loại bỏ ID đã bị xóa khỏi lựa chọn nhóm
+        var validIds = {};
+        (session.players || []).forEach(function (p) { validIds[p.id] = true; });
+        ui.summarySelectedIds = (ui.summarySelectedIds || []).filter(function (id) { return Boolean(validIds[id]); });
+
+        var selectAllBtn = document.getElementById('summarySelectAllUnpaidBtn');
+        if (selectAllBtn) {
+          selectAllBtn.style.display = stats.unpaidCount > 1 ? 'inline-flex' : 'none';
+          var allUnpaidIds = (session.players || []).filter(function (p) { return !p.paid; }).map(function (p) { return p.id; });
+          var allUnpaidSelected = allUnpaidIds.length > 0 && allUnpaidIds.every(function (id) { return ui.summarySelectedIds.indexOf(id) !== -1; });
+          selectAllBtn.classList.toggle('active', allUnpaidSelected);
+          selectAllBtn.textContent = allUnpaidSelected ? 'Bỏ chọn' : 'Chọn chưa thu';
+        }
 
         document.querySelectorAll('#summaryStats .stat-mini').forEach(function (card) {
           var isActive = card.getAttribute('data-sum-filter') === ui.summaryFilter;
@@ -4760,6 +5415,9 @@
           return b.total - a.total;
         });
 
+        var selectedSet = {};
+        ui.summarySelectedIds.forEach(function (id) { selectedSet[id] = true; });
+
         var tbody = document.getElementById('summaryTableBody');
         var cards = document.getElementById('summaryCardsBody');
 
@@ -4767,21 +5425,27 @@
           var emptyMsg = session.players.length === 0 ? 'Chưa có dữ liệu cho ngày này.' : 'Không có người chơi nào trong mục lọc này.';
           tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:22px;color:var(--text-muted);">' + emptyMsg + '</td></tr>';
           cards.innerHTML = '<div class="empty-state" style="padding:18px 10px;"><div class="empty-desc">' + emptyMsg + '</div></div>';
+          updateFloatingGroupPayBar(session, stats);
+          updateFloatingSaveBar(session);
           return;
         }
 
         tbody.innerHTML = filtered.map(function (r) {
           var isGuest = r.player.type === 'guest';
           var paid = r.player.paid;
+          var isSel = Boolean(selectedSet[r.player.id]);
+          var trCls = (paid ? 'paid-row' : '') + ' is-selectable' + (isSel ? ' is-selected' : '');
+          var checkHtml = '<span class="sum-check-box' + (isSel ? ' checked' : '') + '" aria-hidden="true">' + (isSel ? '✓' : '') + '</span>';
+          var actionCell = '<button type="button" class="btn btn-sm ' + (paid ? 'btn-paid' : 'btn-paid-ghost') + '" data-toggle-paid="' + escapeHtml(r.player.id) + '">' + (paid ? '✓ Đã thu' : 'Thu tiền') + '</button>';
           return (
-            '<tr class="' + (paid ? 'paid-row' : '') + '">' +
-              '<td><strong>' + escapeHtml(r.player.name) + '</strong></td>' +
+            '<tr class="' + trCls.trim() + '" data-sum-select="' + escapeHtml(r.player.id) + '">' +
+              '<td><div class="sum-table-name-cell">' + checkHtml + '<strong>' + escapeHtml(r.player.name) + '</strong></div></td>' +
               '<td><span class="type-dot ' + (isGuest ? 'guest' : 'monthly') + '">' + (isGuest ? 'VL' : 'ĐT') + '</span></td>' +
               '<td class="right num">' + r.matchCount + '</td>' +
               '<td class="right num">' + formatVND(r.courtFee) + '</td>' +
               '<td class="right num">' + formatVND(r.shuttleFee) + '</td>' +
               '<td class="right num total-cell">' + formatVND(r.total) + '</td>' +
-              '<td class="right"><button type="button" class="btn btn-sm ' + (paid ? 'btn-paid' : 'btn-paid-ghost') + '" data-toggle-paid="' + escapeHtml(r.player.id) + '">' + (paid ? '✓ Đã thu' : 'Thu tiền') + '</button></td>' +
+              '<td class="right">' + actionCell + '</td>' +
             '</tr>'
           );
         }).join('');
@@ -4789,10 +5453,14 @@
         cards.innerHTML = filtered.map(function (r) {
           var isGuest = r.player.type === 'guest';
           var paid = r.player.paid;
+          var isSel = Boolean(selectedSet[r.player.id]);
+          var cardCls = 'bill-card' + (paid ? ' paid' : '') + ' is-selectable' + (isSel ? ' is-selected' : '');
+          var checkHtml = '<span class="sum-check-box' + (isSel ? ' checked' : '') + '" aria-hidden="true">' + (isSel ? '✓' : '') + '</span>';
+          var actionBtn = '<button type="button" class="btn btn-block btn-sm ' + (paid ? 'btn-paid' : 'btn-paid-ghost') + '" data-toggle-paid="' + escapeHtml(r.player.id) + '">' + (paid ? '✓ Đã thu tiền xong' : 'Đánh dấu đã thu tiền') + '</button>';
           return (
-            '<div class="bill-card' + (paid ? ' paid' : '') + '">' +
+            '<div class="' + cardCls + '" data-sum-select="' + escapeHtml(r.player.id) + '">' +
               '<div class="bill-top">' +
-                '<div class="bill-name"><span>' + escapeHtml(r.player.name) + '</span><span class="type-dot ' + (isGuest ? 'guest' : 'monthly') + '">' + (isGuest ? 'Vãng lai' : 'Đóng tháng') + '</span></div>' +
+                '<div class="bill-name-wrap">' + checkHtml + '<div class="bill-name"><span>' + escapeHtml(r.player.name) + '</span><span class="type-dot ' + (isGuest ? 'guest' : 'monthly') + '">' + (isGuest ? 'Vãng lai' : 'Đóng tháng') + '</span></div></div>' +
                 '<div class="bill-total num">' + formatVND(r.total) + '</div>' +
               '</div>' +
               '<div class="bill-breakdown num">' +
@@ -4800,10 +5468,13 @@
                 '<div><span>Tiền sân</span><strong>' + formatVND(r.courtFee) + '</strong></div>' +
                 '<div><span>Tiền cầu</span><strong>' + formatVND(r.shuttleFee) + '</strong></div>' +
               '</div>' +
-              '<button type="button" class="btn btn-block btn-sm ' + (paid ? 'btn-paid' : 'btn-paid-ghost') + '" data-toggle-paid="' + escapeHtml(r.player.id) + '">' + (paid ? '✓ Đã thu tiền xong' : 'Đánh dấu đã thu tiền') + '</button>' +
+              actionBtn +
             '</div>'
           );
         }).join('');
+
+        updateFloatingGroupPayBar(session, stats);
+        updateFloatingSaveBar(session);
       }
 
       function renderNavBadges(session, stats) {
@@ -4851,7 +5522,6 @@
         document.getElementById('shuttlePriceInput').addEventListener('input', function (e) {
           state.shuttlePrice = Math.max(0, parseInt(e.target.value, 10) || 0);
           saveState();
-          document.getElementById('shuttleUnitHint').textContent = formatVND(state.shuttlePrice) + ' / trái (tăng thêm được sau khi lưu)';
           renderMatchComposer(getCurrentSession(false));
         });
         document.getElementById('guestFeeInput').addEventListener('input', function (e) {
@@ -4916,7 +5586,12 @@
           document.getElementById('pickerSearchInput').value = '';
           renderMatchComposer(getCurrentSession(false));
         });
-        document.getElementById('pickerVoiceBtn').addEventListener('click', startVoiceSearch);
+        document.getElementById('pickerVoiceBtn').addEventListener('click', function () {
+          startVoiceSearch('search');
+        });
+        document.getElementById('quickVoiceBtn').addEventListener('click', function () {
+          startVoiceSearch('quickAdd');
+        });
 
         document.getElementById('toggleCheckinCardBtn').addEventListener('click', function () {
           ui.showCheckedInCard = !ui.showCheckedInCard;
@@ -5002,25 +5677,19 @@
           }
         });
 
-        document.getElementById('shuttleMinusBtn').addEventListener('click', function () {
+        document.getElementById('floatingSaveBtn').addEventListener('click', saveMatch);
+        document.getElementById('floatingClearBtn').addEventListener('click', function () {
+          ui.draftPlayers = [];
+          renderMatchComposer(getCurrentSession(false));
+        });
+        document.getElementById('floatingShuttleMinus').addEventListener('click', function () {
           ui.shuttleCount = Math.max(1, ui.shuttleCount - 1);
           renderMatchComposer(getCurrentSession(false));
         });
-        document.getElementById('shuttlePlusBtn').addEventListener('click', function () {
+        document.getElementById('floatingShuttlePlus').addEventListener('click', function () {
           ui.shuttleCount = Math.min(50, ui.shuttleCount + 1);
           renderMatchComposer(getCurrentSession(false));
         });
-        document.getElementById('shuttleCountInput').addEventListener('input', function (e) {
-          var v = parseInt(e.target.value, 10);
-          if (!isNaN(v) && v >= 1) {
-            ui.shuttleCount = Math.min(50, v);
-            var totalCost = Math.round(ui.shuttleCount * state.shuttlePrice);
-            var perPlayer = calcShuttlePerPlayer(totalCost, ui.matchMode);
-            document.getElementById('previewFormula').textContent = buildPreviewFormula(ui.shuttleCount, state.shuttlePrice, totalCost, ui.matchMode, perPlayer);
-            document.getElementById('previewShare').textContent = formatVND(perPlayer) + ' / người';
-          }
-        });
-        document.getElementById('saveMatchBtn').addEventListener('click', saveMatch);
 
         // Panel Matches delegation (unified pick + inline shuttle edit + undo + checked-in management)
         document.getElementById('panel-matches').addEventListener('click', function (e) {
@@ -5078,9 +5747,33 @@
           var s = getCurrentSession(false);
           renderSummary(s, computeSessionStats(s));
         });
+        document.getElementById('summarySelectAllUnpaidBtn').addEventListener('click', function () {
+          var s = getCurrentSession(false);
+          var unpaidIds = (s.players || []).filter(function (p) { return !p.paid; }).map(function (p) { return p.id; });
+          var allSelected = unpaidIds.length > 0 && unpaidIds.every(function (id) { return ui.summarySelectedIds.indexOf(id) !== -1; });
+          ui.summarySelectedIds = allSelected ? [] : unpaidIds;
+          renderSummary(s, computeSessionStats(s));
+        });
+        document.getElementById('groupPayClearBtn').addEventListener('click', function () {
+          ui.summarySelectedIds = [];
+          var s = getCurrentSession(false);
+          renderSummary(s, computeSessionStats(s));
+        });
+        document.getElementById('groupPayCopyBtn').addEventListener('click', handleCopyGroupBill);
+        document.getElementById('groupPayConfirmBtn').addEventListener('click', handleGroupPayConfirm);
+
         document.getElementById('summaryContent').addEventListener('click', function (e) {
+          // Ưu tiên nút thu tiền đơn lẻ nếu bấm trúng nút đó
           var paidBtn = e.target.closest('[data-toggle-paid]');
-          if (paidBtn) togglePaid(paidBtn.getAttribute('data-toggle-paid'));
+          if (paidBtn) {
+            togglePaid(paidBtn.getAttribute('data-toggle-paid'));
+            return;
+          }
+          // Chạm trực tiếp vào tên/thẻ thành viên để tích chọn và cộng tiền gộp
+          var selTarget = e.target.closest('[data-sum-select]');
+          if (selTarget) {
+            toggleSummarySelect(selTarget.getAttribute('data-sum-select'));
+          }
         });
 
         // Bulk Add Modal

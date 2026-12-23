@@ -2256,49 +2256,14 @@
             </div>
           </div>
 
-          <!-- Unified Picker: filter + pick + direct customer editing -->
-          <div class="picker-group">
-            <div class="section-label">
-              <span>Chọn người vào trận (chỉ check-in khi lưu)</span>
+          <!-- Unified Add New Players + Edit List bar placed ABOVE the customer list -->
+          <form class="inline-add-box" id="quickAddForm">
+            <div class="inline-add-label" style="flex-wrap:wrap;">
+              <span>Thêm người mới</span>
               <span class="picker-label-actions">
-                <button type="button" class="btn btn-outline btn-xs" id="clearSelectionBtn" style="display:none;">Bỏ chọn</button>
+                <button type="button" class="btn btn-outline btn-xs" id="openBulkAddBtn" title="Mở ô dán danh sách nhiều dòng">+ Nhiều dòng</button>
                 <button type="button" class="btn btn-outline btn-xs btn-edit-mode" id="pickerEditModeBtn" aria-pressed="false">Sửa DS</button>
               </span>
-            </div>
-            <div class="picker-edit-hint" id="pickerEditHint">Chế độ sửa: Chạm vào tên khách để đổi tên, loại khách (VL/ĐT), SĐT, ghi chú hoặc xóa.</div>
-            <div class="picker-search-row">
-              <div class="search-box">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="11" cy="11" r="7"/>
-                  <line x1="20" y1="20" x2="16.2" y2="16.2"/>
-                </svg>
-                <input type="search" id="pickerSearchInput" placeholder="Tìm tên người chơi (hoặc bấm mic nói)..." autocomplete="off" />
-                <button type="button" class="search-clear-btn" id="pickerSearchClearBtn" aria-label="Xóa tìm kiếm" style="display:none;">×</button>
-              </div>
-              <button type="button" class="voice-btn" id="pickerVoiceBtn" title="Tìm tên bằng giọng nói" aria-label="Tìm tên người chơi bằng giọng nói">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="2" width="6" height="12" rx="3"/>
-                  <path d="M5 10a7 7 0 0 0 14 0"/>
-                  <line x1="12" y1="17" x2="12" y2="21"/>
-                  <line x1="8" y1="21" x2="16" y2="21"/>
-                </svg>
-              </button>
-            </div>
-            <div class="voice-status" id="voiceStatus">● Đang lắng nghe tên người chơi...</div>
-            <div class="filter-pills" id="pickerFilters">
-              <button type="button" class="filter-pill active" data-pfilter="all">Tất cả</button>
-              <button type="button" class="filter-pill" data-pfilter="today">Đã vào sân (<span id="pfTodayCount">0</span>)</button>
-              <button type="button" class="filter-pill" data-pfilter="monthly">Đóng tháng (<span id="pfMonthlyCount">0</span>)</button>
-              <button type="button" class="filter-pill" data-pfilter="guest">Vãng lai (<span id="pfGuestCount">0</span>)</button>
-            </div>
-            <div id="unifiedPickerContainer"></div>
-          </div>
-
-          <!-- Unified Quick Add (1 or many players) right inside Match Creator -->
-          <form class="inline-add-box" id="quickAddForm">
-            <div class="inline-add-label">
-              <span>Có người chơi mới? Thêm 1 hoặc nhiều tên</span>
-              <button type="button" class="btn btn-outline btn-xs" id="openBulkAddBtn" title="Mở ô dán danh sách nhiều dòng">+ Nhiều dòng</button>
             </div>
             <div class="inline-add-row">
               <input type="text" class="text-input" id="quickNameInput" placeholder="1 tên hoặc nhiều tên cách bằng dấu phẩy..." autocomplete="off" style="min-height:44px;font-size:0.89rem;min-width:0;" />
@@ -2314,8 +2279,26 @@
               <button type="submit" class="btn btn-primary btn-sm" id="quickAddBtn" style="min-height:44px;">+ Thêm</button>
             </div>
             <div class="voice-status" id="quickVoiceStatus">● Đang lắng nghe tên người chơi mới...</div>
+            <div class="picker-edit-hint" id="pickerEditHint" style="margin-top:7px;margin-bottom:0;">Chế độ sửa: Chạm vào tên khách bên dưới để đổi tên, loại khách (VL/ĐT), SĐT, ghi chú hoặc xóa.</div>
             <div style="font-size:0.74rem;font-weight:600;color:var(--amber);margin-top:5px;" id="quickTypeFeeHint">+20.000đ tiền sân</div>
           </form>
+
+          <!-- Unified Picker: filter + pick + direct customer editing -->
+          <div class="picker-group">
+            <div class="section-label">
+              <span>Chọn người vào trận (chỉ check-in khi lưu)</span>
+              <span class="picker-label-actions">
+                <button type="button" class="btn btn-outline btn-xs" id="clearSelectionBtn" style="display:none;">Bỏ chọn</button>
+              </span>
+            </div>
+            <div class="filter-pills" id="pickerFilters">
+              <button type="button" class="filter-pill active" data-pfilter="all">Tất cả</button>
+              <button type="button" class="filter-pill" data-pfilter="today">Đã vào sân (<span id="pfTodayCount">0</span>)</button>
+              <button type="button" class="filter-pill" data-pfilter="monthly">Đóng tháng (<span id="pfMonthlyCount">0</span>)</button>
+              <button type="button" class="filter-pill" data-pfilter="guest">Vãng lai (<span id="pfGuestCount">0</span>)</button>
+            </div>
+            <div id="unifiedPickerContainer"></div>
+          </div>
         </div>
 
         <div class="card">
@@ -3698,38 +3681,25 @@
       var toastTimer = null;
       var pendingConfirmAction = null;
       var activeWebRecognition = null;
-      var activeVoiceTarget = 'search';
+      var activeVoiceTarget = 'quickAdd';
 
       function setVoiceListening(listening) {
         var isOn = Boolean(listening);
-        var searchBtn = document.getElementById('pickerVoiceBtn');
         var quickBtn = document.getElementById('quickVoiceBtn');
-        var searchSt = document.getElementById('voiceStatus');
         var quickSt = document.getElementById('quickVoiceStatus');
-        if (searchBtn) searchBtn.classList.toggle('listening', isOn && activeVoiceTarget === 'search');
-        if (quickBtn) quickBtn.classList.toggle('listening', isOn && activeVoiceTarget === 'quickAdd');
-        if (searchSt) searchSt.classList.toggle('show', isOn && activeVoiceTarget === 'search');
-        if (quickSt) quickSt.classList.toggle('show', isOn && activeVoiceTarget === 'quickAdd');
+        if (quickBtn) quickBtn.classList.toggle('listening', isOn);
+        if (quickSt) quickSt.classList.toggle('show', isOn);
       }
 
       function applyVoiceQuery(rawText) {
         var clean = String(rawText || '').replace(/[.,!?;:]+$/g, '').trim();
         setVoiceListening(false);
-        if (activeVoiceTarget === 'quickAdd') {
-          var qInput = document.getElementById('quickNameInput');
-          if (qInput) {
-            qInput.value = clean;
-            qInput.focus();
-          }
-          if (clean) showToast('Đã nhận tên: ' + clean + ' — bấm + Thêm để lưu');
-          return;
+        var qInput = document.getElementById('quickNameInput');
+        if (qInput) {
+          qInput.value = clean;
+          qInput.focus();
         }
-        ui.pickerSearch = clean;
-        ui.pickerFilter = 'all';
-        var input = document.getElementById('pickerSearchInput');
-        if (input) input.value = clean;
-        renderMatchComposer(getCurrentSession(false));
-        if (clean) showToast('Đang lọc tên: ' + clean);
+        if (clean) showToast('Đã nhận tên: ' + clean + ' — bấm + Thêm để lưu');
       }
 
       window.__onVoiceSearchResult = function (text) {
@@ -3743,16 +3713,14 @@
         showToast(msg || 'Không thể nhận diện giọng nói');
       };
 
-      function startVoiceSearch(target) {
-        var nextTarget = (target === 'quickAdd') ? 'quickAdd' : 'search';
+      function startVoiceSearch() {
         if (activeWebRecognition) {
-          var sameTarget = activeVoiceTarget === nextTarget;
           try { activeWebRecognition.stop(); } catch (e) {}
           activeWebRecognition = null;
           setVoiceListening(false);
-          if (sameTarget) return;
+          return;
         }
-        activeVoiceTarget = nextTarget;
+        activeVoiceTarget = 'quickAdd';
 
         // 1. Native Android zero-permission RecognizerIntent bridge
         try {
@@ -5131,38 +5099,21 @@
           unified = stagedNew.concat(unified);
         }
 
-        var searchInput = document.getElementById('pickerSearchInput');
-        if (document.activeElement !== searchInput) searchInput.value = ui.pickerSearch;
-        document.getElementById('pickerSearchClearBtn').style.display = ui.pickerSearch ? 'inline-flex' : 'none';
-
-        var normQuery = stripDiacritics(ui.pickerSearch);
-
         var filtered = unified.filter(function (item) {
           if (ui.pickerFilter === 'today' && !item.isToday && !item.isDraftNew) return false;
           if (ui.pickerFilter === 'monthly' && item.type !== 'monthly') return false;
           if (ui.pickerFilter === 'guest' && item.type !== 'guest') return false;
-          if (normQuery && stripDiacritics(item.name).indexOf(normQuery) === -1) return false;
           return true;
         });
 
         var container = document.getElementById('unifiedPickerContainer');
         if (filtered.length === 0) {
-          if (normQuery) {
-            container.innerHTML = (
-              '<div class="empty-state" style="padding:14px 10px;background:var(--bg);border-radius:12px;">' +
-                '<div class="empty-title">Không tìm thấy "' + escapeHtml(ui.pickerSearch.trim()) + '"</div>' +
-                '<div class="empty-desc" style="margin-bottom:10px;">Bạn có thể chọn nhanh người này vào trận (chỉ check-in khi lưu trận):</div>' +
-                '<button type="button" class="btn btn-primary btn-sm" data-add-from-search="' + escapeHtml(ui.pickerSearch.trim()) + '">+ Chọn "' + escapeHtml(ui.pickerSearch.trim()) + '" vào trận</button>' +
-              '</div>'
-            );
-          } else {
-            container.innerHTML = (
-              '<div class="empty-state" style="padding:14px 10px;background:var(--bg);border-radius:12px;">' +
-                '<div class="empty-title">' + (ui.pickerFilter === 'today' ? 'Chưa có ai check-in hôm nay' : 'Danh sách khách hàng đang trống') + '</div>' +
-                '<div class="empty-desc">Nhập tên ở ô <strong>"Có người chơi mới?"</strong> ngay bên dưới, hoặc bấm <strong>+ Nhiều</strong> để thêm hàng loạt.</div>' +
-              '</div>'
-            );
-          }
+          container.innerHTML = (
+            '<div class="empty-state" style="padding:14px 10px;background:var(--bg);border-radius:12px;">' +
+              '<div class="empty-title">' + (ui.pickerFilter === 'today' ? 'Chưa có ai check-in hôm nay' : 'Danh sách khách hàng đang trống') + '</div>' +
+              '<div class="empty-desc">Nhập tên ở ô <strong>"Thêm người mới"</strong> ngay bên trên, hoặc bấm <strong>+ Nhiều dòng</strong> để thêm hàng loạt.</div>' +
+            '</div>'
+          );
         } else {
           var isFull = selectedCount >= ui.matchMode;
           var activeYm = state.activeDate.slice(0, 7);
@@ -5576,22 +5527,7 @@
           renderMatchComposer(getCurrentSession(false));
         });
 
-        document.getElementById('pickerSearchInput').addEventListener('input', function (e) {
-          ui.pickerSearch = e.target.value;
-          document.getElementById('pickerSearchClearBtn').style.display = ui.pickerSearch ? 'inline-flex' : 'none';
-          renderMatchComposer(getCurrentSession(false));
-        });
-        document.getElementById('pickerSearchClearBtn').addEventListener('click', function () {
-          ui.pickerSearch = '';
-          document.getElementById('pickerSearchInput').value = '';
-          renderMatchComposer(getCurrentSession(false));
-        });
-        document.getElementById('pickerVoiceBtn').addEventListener('click', function () {
-          startVoiceSearch('search');
-        });
-        document.getElementById('quickVoiceBtn').addEventListener('click', function () {
-          startVoiceSearch('quickAdd');
-        });
+        document.getElementById('quickVoiceBtn').addEventListener('click', startVoiceSearch);
 
         document.getElementById('toggleCheckinCardBtn').addEventListener('click', function () {
           ui.showCheckedInCard = !ui.showCheckedInCard;
@@ -5693,15 +5629,6 @@
 
         // Panel Matches delegation (unified pick + inline shuttle edit + undo + checked-in management)
         document.getElementById('panel-matches').addEventListener('click', function (e) {
-          var addSearchBtn = e.target.closest('[data-add-from-search]');
-          if (addSearchBtn) {
-            if (handleQuickAddPlayer(addSearchBtn.getAttribute('data-add-from-search'), ui.quickAddType)) {
-              ui.pickerSearch = '';
-              document.getElementById('pickerSearchInput').value = '';
-              renderMatchComposer(getCurrentSession(false));
-            }
-            return;
-          }
           var pickBtn = e.target.closest('[data-upick-name]');
           if (pickBtn) {
             if (ui.pickerEditMode) {

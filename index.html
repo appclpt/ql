@@ -2896,8 +2896,8 @@
             stripSub.textContent = s.message || 'Vui lòng chờ giây lát';
             stripBtn.textContent = 'Chi tiết';
           } else if (statusCode === 'queued') {
-            stripTitle.textContent = 'Chờ mạng gửi lại (' + (s.pendingCount || 1) + ' thay đổi)';
-            stripSub.textContent = 'Dữ liệu đã lưu an toàn trên máy • Sẽ tự gửi khi có mạng';
+            stripTitle.textContent = 'Chờ gửi lại (' + (s.pendingCount || 1) + ' thay đổi)';
+            stripSub.textContent = s.message ? s.message : 'Dữ liệu đã lưu an toàn trên máy • Sẽ tự gửi khi có mạng';
             stripBtn.textContent = 'Thử lại';
           } else if (statusCode === 'unauthorized') {
             stripTitle.textContent = 'Máy chủ yêu cầu đăng nhập';
